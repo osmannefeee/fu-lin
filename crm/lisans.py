@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""CrmPro Lisans Aktivasyon Sistemi (Sade ve Çalışan)"""
+"""CrmPro Lisans Aktivasyon Sistemi"""
 import hashlib
 import tkinter as tk
 import customtkinter as ctk
@@ -16,7 +16,6 @@ from .yardim import ayar
 
 
 def kod_get(db):
-    """Veritabanından kurulum kodunu alır, yoksa yeni üretir."""
     kod = ayar(db, "kurulum_kodu")
     if not kod:
         import uuid
@@ -26,13 +25,11 @@ def kod_get(db):
 
 
 def anahtar_uret(kod):
-    """8 karakterlik koda göre 14 karakterlik formatlı lisans anahtarını üretir."""
     h = hashlib.sha256(f"{LISANS_SECRET}|{(kod or '').strip().upper()}|TAM".encode()).hexdigest().upper()[:12]
     return f"{h[:4]}-{h[4:8]}-{h[8:12]}"
 
 
 def durum(db):
-    """Lisans durumunu kontrol eder: aktif mu, deneme mi, dolmuş mu."""
     if ayar(db, "lisans_tipi") == "tam" and ayar(db, "lisans_anahtar") == anahtar_uret(ayar(db, "lisans_musteri")):
         return {"tip": "tam", "kalan": None, "kilitli": False}
     bugun = date.today()
@@ -50,7 +47,6 @@ def durum(db):
 
 
 def aktivasyon_formu(parent, db):
-    """Lisans aktivasyon formu: Sadece 14 karakterlik key kabul eder."""
     kod = kod_get(db)
     cer = ttk.Frame(parent, padding=10)
     cer.pack(fill="x")
@@ -64,9 +60,8 @@ def aktivasyon_formu(parent, db):
     e_key.pack(fill="x")
 
     def dene():
-        """Anahtar doğrulama: Sadece 14 haneli formatlı key kabul eder."""
         girdi = e_key.get().strip().upper()
-        # Sadece 14 haneli formatlı key (A1B2-C3D4-E5F6) kabul edilir
+        # Sadece 14 haneli formatlı key kabul edilecek
         Expected = anahtar_uret(kod)
         if girdi == Expected:
             ayar(db, "lisans_musteri", kod)
@@ -83,26 +78,3 @@ def aktivasyon_formu(parent, db):
         webbrowser.open(f"https://wa.me/{WA_NO}?text={m}")
 
     ttk.Button(cer, text="📩 Kodu WhatsApp ile Gönder", command=wa).pack(fill="x")
-
-
-def kilit_goster(db):
-    """Lisans kilit penceresi."""
-    s = {}
-    r = ctk.CTk()
-    r.title("CrmPro — Lisans")
-    r.geometry("400x400")
-    r.configure(fg_color="#0b1120")
-    tk.Label(r, text="🔒", font=("Segoe UI", 34), bg="#0b1120").pack(pady=(14, 0))
-    tk.Label(r, text=f"14 günlük deneme doldu.\n{LISANS_TEL}", bg="#0b1120", fg="white",
-             font=("Segoe UI", 11, "bold"), justify="center").pack(pady=6)
-    aktivasyon_formu(r, db)
-
-    def gir():
-        if not durum(db)["kilitli"]:
-            s["ok"] = True
-            r.destroy()
-
-    ttk.Button(r, text="Programa Gir", command=gir).pack(fill="x", padx=10)
-    ttk.Button(r, text="Kapat", command=r.destroy).pack(fill="x", padx=10, pady=6)
-    r.mainloop()
-    return s.get("ok", False)

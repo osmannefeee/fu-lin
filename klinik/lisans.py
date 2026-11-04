@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Diş Klinik Lisans Aktivasyon Sistemi (Sade ve Çalışan)"""
+"""Diş Klinik Lisans Aktivasyon Sistemi"""
 import hashlib
 import tkinter as tk
 import customtkinter as ctk
@@ -85,28 +85,3 @@ def lisans_aktivasyon_formu(parent, db):
         webbrowser.open(f"https://wa.me/{WA_NO}?text={msg}")
 
     ttt.Button(cer, text="📩 Kodu WhatsApp ile Gönder", command=wa_gonder).pack(fill="x")
-
-
-def kilit_penceresi(db, durum):
-    sonuc = {}
-    root = ctk.CTk()
-    root.title("Fu-Lin — Lisans")
-    root.geometry("420x430")
-    root.resizable(False, False)
-    root.configure(fg_color="#0f172a")
-    tk.Label(root, text="🔒", font=("Segoe UI", 36), bg="#0f172a").pack(pady=(16, 0))
-    tk.Label(root, text=durum["mesaj"], font=("Segoe UI", 11, "bold"),
-             bg="#0f172a", fg="white", justify="center").pack(padx=20, pady=8)
-    lisans_aktivasyon_formu(root, db)
-
-    def gir():
-        if not lisans_durumu(db)["kilitli"]:
-            sonuc["ok"] = True
-            root.destroy()
-        else:
-            messagebox.showwarning("Lisans", "Lisans etkin değil.", parent=root)
-
-    ttt.Button(root, text="Programa Gir", command=gir).pack(fill="x", padx=10)
-    ttt.Button(root, text="Kapat", command=root.destroy).pack(fill="x", padx=10, pady=6)
-    root.mainloop()
-    return sonuc.get("ok", False)
