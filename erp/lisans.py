@@ -48,9 +48,9 @@ def durum(db):
 
 def aktivasyon_formu(parent, db):
     kod = kod_get(db)
-    cer = ttk.Frame(parent, padding=10)
+    cer = ttf.Frame(parent, padding=10)
     cer.pack(fill="x")
-    ttk.Label(cer, text="Kurulum kodunuz (8 hane):").pack(anchor="w")
+    ttt.Label(cer, text="Kurulum kodunuz (8 hane):").pack(anchor="w")
     e_kod = ttk.Entry(cer, state="disabled")
     e_kod.pack(fill="x")
     e_kod.insert(0, kod)
@@ -78,3 +78,26 @@ def aktivasyon_formu(parent, db):
         webbrowser.open(f"https://wa.me/{WA_NO}?text={m}")
 
     ttt.Button(cer, text="📩 Kodu WhatsApp ile Gönder", command=wa).pack(fill="x")
+
+
+def kilit_goster(db):
+    """Lisans kilit penceresi."""
+    s = {}
+    r = ctk.CTk()
+    r.title("ErpPro — Lisans")
+    r.geometry("400x400")
+    r.configure(fg_color="#0b1120")
+    tk.Label(r, text="🔒", font=("Segoe UI", 34), bg="#0b1120").pack(pady=(14, 0))
+    tk.Label(r, text=f"14 günlük deneme doldu.\n{LISANS_TEL}", bg="#0b1120", fg="white",
+             font=("Segoe UI", 11, "bold"), justify="center").pack(pady=6)
+    aktivasyon_formu(r, db)
+
+    def gir():
+        if not durum(db)["kilitli"]:
+            s["ok"] = True
+            r.destroy()
+
+    ttt.Button(r, text="Programa Gir", command=gir).pack(fill="x", padx=10)
+    ttt.Button(r, text="Kapat", command=r.destroy).pack(fill="x", padx=10, pady=6)
+    r.mainloop()
+    return s.get("ok", False)
