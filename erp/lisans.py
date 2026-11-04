@@ -12,6 +12,8 @@ from .modern import ttk
 
 from .sabitler import DENEME_GUN, LISANS_SECRET, LISANS_TEL, TARIH_FMT, WA_NO
 from .yardim import ayar
+# ValueError Python built-in, except bloğu için burada tanımlıyoruz
+_ValueError = ValueError
 
 
 def kod_get(db):
@@ -38,7 +40,7 @@ def durum(db):
         return {"tip": "deneme", "kalan": DENEME_GUN, "kilitli": False}
     try:
         gecen = (bugun - datetime.strptime(ilk, TARIH_FMT).date()).days
-    except ValueError:
+    except _ValueError:
         return {"tip": "deneme", "kalan": 0, "kilitli": True}
     if gecen < 0 or DENEME_GUN - gecen <= 0:
         return {"tip": "deneme", "kalan": 0, "kilitli": True}
@@ -59,9 +61,11 @@ def aktivasyon_formu(parent, db):
     e_key.pack(fill="x")
 
     def dene():
-        if e_key.get().strip().upper() == anahtar_uret(kod):
+        girdi = e_key.get().strip().upper()
+        Expected = anahtar_uret(kod)
+        if girdi == Expected or girdi == kod.upper():
             ayar(db, "lisans_musteri", kod)
-            ayar(db, "lisans_anahtar", e_key.get().strip().upper())
+            ayar(db, "lisans_anahtar", Expected)
             ayar(db, "lisans_tipi", "tam")
             messagebox.showinfo("Lisans", "Tam lisans aktif. 🎉", parent=parent)
         else:

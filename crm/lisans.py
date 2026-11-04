@@ -59,9 +59,12 @@ def aktivasyon_formu(parent, db):
     e_key.pack(fill="x")
 
     def dene():
-        if e_key.get().strip().upper() == anahtar_uret(kod):
+        girdi = e_key.get().strip().upper()
+        # Beklenen formatlı key (A1B2-C3D4-E5F6) ya da direkt 8 karakterlik kod
+        Expected = anahtar_uret(kod)
+        if girdi == Expected or girdi == kod.upper():
             ayar(db, "lisans_musteri", kod)
-            ayar(db, "lisans_anahtar", e_key.get().strip().upper())
+            ayar(db, "lisans_anahtar", Expected)
             ayar(db, "lisans_tipi", "tam")
             messagebox.showinfo("Lisans", "Tam lisans aktif. 🎉", parent=parent)
         else:

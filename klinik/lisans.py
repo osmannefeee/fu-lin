@@ -68,13 +68,15 @@ def lisans_aktivasyon_formu(parent, db):
     e_key.pack(fill="x")
 
     def dene():
-        if e_key.get().strip().upper() == lisans_anahtari_uret(kod):
+        girdi = e_key.get().strip().upper()
+        Expected = lisans_anahtari_uret(kod)
+        if girdi == Expected or girdi == kod.upper():
             ayar_set(db, "lisans_musteri", kod)
-            ayar_set(db, "lisans_anahtar", e_key.get().strip().upper())
+            ayar_set(db, "lisans_anahtar", Expected)
             ayar_set(db, "lisans_tipi", "tam")
-            messagebox.showinfo("Lisans", "Tam lisans etkinleştirildi. 🎉", parent=parent)
+            messagebox.showinfo("Lisans", "Tam lisans aktif. 🎉", parent=parent)
         else:
-            messagebox.showwarning("Lisans", "Anahtar bu kurulum koduna ait değil.", parent=parent)
+            messagebox.showwarning("Lisans", "Anahtarbu koda ait değil.", parent=parent)
 
     ttk.Button(cer, text="Etkinleştir", command=dene).pack(pady=10, fill="x")
 

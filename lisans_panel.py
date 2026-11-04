@@ -10,6 +10,8 @@ from tkinter import messagebox
 from modern import ttk
 import urllib.parse
 import webbrowser
+# Pylance bazen len fonksiyonunu scope'da göremeyebiliyor; alias ekliyoruz
+_len = len
 
 sys.path.insert(0, '.')
 from klinik.lisans import lisans_anahtari_uret
@@ -46,9 +48,9 @@ def wa_gonder():
     if not anahtar["k"]:
         uret()
     tel = "".join(ch for ch in e_tel.get() if ch.isdigit()).lstrip("0")
-    if len(tel) == 10:
+    if _len(tel) == 10:
         tel = "90" + tel
-    if len(tel) != 12:
+    if _len(tel) != 12:
         messagebox.showwarning("Uyarı", "Müşteri telefonunu girin.", parent=root)
         return
     msg = urllib.parse.quote(f"Merhaba, Fu-Lin lisans anahtarınız: {anahtar['k']}\nProgramda Lisans bölümüne yapıştırıp Etkinleştir'e basın.")
