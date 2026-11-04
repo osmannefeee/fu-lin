@@ -29,6 +29,7 @@ def anahtar_uret(kod):
     return f"{h[:4]}-{h[4:8]}-{h[8:12]}"
 
 
+
 def durum(db):
     if ayar(db, "lisans_tipi") == "tam" and ayar(db, "lisans_anahtar") == anahtar_uret(ayar(db, "lisans_musteri")):
         return {"tip": "tam", "kalan": None, "kilitli": False}
