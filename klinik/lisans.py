@@ -70,7 +70,7 @@ def lisans_aktivasyon_formu(parent, db):
     def dene():
         girdi = e_key.get().strip().upper()
         Expected = lisans_anahtari_uret(kod)
-        if girdi == Expected or girdi == kod.upper():
+        if girdi == Expected:
             ayar_set(db, "lisans_musteri", kod)
             ayar_set(db, "lisans_anahtar", Expected)
             ayar_set(db, "lisans_tipi", "tam")

@@ -55,20 +55,20 @@ def aktivasyon_formu(parent, db):
     e_kod.pack(fill="x")
     e_kod.insert(0, kod)
     e_kod.configure(state="disabled")
-    ttk.Label(cer, text="Lisans anahtarı:").pack(anchor="w", pady=(8, 0))
+    ttt.Label(cer, text="Lisans anahtarı:").pack(anchor="w", pady=(8, 0))
     e_key = ttk.Entry(cer)
     e_key.pack(fill="x")
 
     def dene():
         girdi = e_key.get().strip().upper()
         Expected = anahtar_uret(kod)
-        if girdi == Expected or girdi == kod.upper():
+        if girdi == Expected:
             ayar(db, "lisans_musteri", kod)
             ayar(db, "lisans_anahtar", Expected)
             ayar(db, "lisans_tipi", "tam")
             messagebox.showinfo("Lisans", "Tam lisans aktif. 🎉", parent=parent)
         else:
-            messagebox.showwarning("Lisans", "Anahtar bu koda ait değil.", parent=parent)
+            messagebox.showwarning("Lisans", "Anahtarbu koda ait değil.", parent=parent)
 
     ttk.Button(cer, text="Etkinleştir", command=dene).pack(pady=8, fill="x")
 
