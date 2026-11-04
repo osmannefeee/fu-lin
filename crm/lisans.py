@@ -55,7 +55,7 @@ def aktivasyon_formu(parent, db):
     e_kod.pack(fill="x")
     e_kod.insert(0, kod)
 
-    ttt.Label(cer, text="Lisans anahtarı (14 hane, format: A1B2-C3D4-E5F6):").pack(anchor="w", pady=(8, 0))
+    ttk.Label(cer, text="Lisans anahtarı (14 hane, format: A1B2-C3D4-E5F6):").pack(anchor="w", pady=(8, 0))
     e_key = ttk.Entry(cer)
     e_key.pack(fill="x")
 
@@ -71,13 +71,13 @@ def aktivasyon_formu(parent, db):
         else:
             messagebox.showwarning("Lisans", "Anahtarbu koda ait değil.", parent=parent)
 
-    ttt.Button(cer, text="Etkinleştir", command=dene).pack(pady=8, fill="x")
+    ttk.Button(cer, text="Etkinleştir", command=dene).pack(pady=8, fill="x")
 
     def wa():
         m = urllib.parse.quote(f"Merhaba, lisans almak istiyorum. Kurulum kodum: {kod}")
         webbrowser.open(f"https://wa.me/{WA_NO}?text={m}")
 
-    ttt.Button(cer, text="📩 Kodu WhatsApp ile Gönder", command=wa).pack(fill="x")
+    ttk.Button(cer, text="📩 Kodu WhatsApp ile Gönder", command=wa).pack(fill="x")
 
 
 def kilit_goster(db):
