@@ -1,4 +1,5 @@
 # -*- coding: utf-8 -*-
+"""CrmPro Lisans Aktivasyon Sistemi (Sade ve Çalışan)"""
 import hashlib
 import tkinter as tk
 import customtkinter as ctk
@@ -15,6 +16,7 @@ from .yardim import ayar
 
 
 def kod_get(db):
+    """Veritabanından kurulum kodunu alır, yoksa yeni üretir."""
     kod = ayar(db, "kurulum_kodu")
     if not kod:
         import uuid
@@ -24,11 +26,13 @@ def kod_get(db):
 
 
 def anahtar_uret(kod):
+    """8 karakterlik koda göre 14 karakterlik formatlı lisans anahtarını üretir."""
     h = hashlib.sha256(f"{LISANS_SECRET}|{(kod or '').strip().upper()}|TAM".encode()).hexdigest().upper()[:12]
     return f"{h[:4]}-{h[4:8]}-{h[8:12]}"
 
 
 def durum(db):
+    """Lisans durumunu kontrol eder: aktif mu, deneme mi, dolmuş mu."""
     if ayar(db, "lisans_tipi") == "tam" and ayar(db, "lisans_anahtar") == anahtar_uret(ayar(db, "lisans_musteri")):
         return {"tip": "tam", "kalan": None, "kilitli": False}
     bugun = date.today()
@@ -46,21 +50,23 @@ def durum(db):
 
 
 def aktivasyon_formu(parent, db):
+    """Lisans aktivasyon formu: Sadece 14 karakterlik key kabul eder."""
     kod = kod_get(db)
     cer = ttk.Frame(parent, padding=10)
     cer.pack(fill="x")
-    ttk.Label(cer, text="Kurulum kodunuz:").pack(anchor="w")
-    e_kod = ttk.Entry(cer)
+    ttk.Label(cer, text="Kurulum kodunuz (8 hane):").pack(anchor="w")
+    e_kod = ttk.Entry(cer, state="disabled")
     e_kod.pack(fill="x")
     e_kod.insert(0, kod)
-    e_kod.configure(state="disabled")
-    ttk.Label(cer, text="Lisans anahtarı:").pack(anchor="w", pady=(8, 0))
+
+    ttk.Label(cer, text="Lisans anahtarı (14 hane, format: A1B2-C3D4-E5F6):").pack(anchor="w", pady=(8, 0))
     e_key = ttk.Entry(cer)
     e_key.pack(fill="x")
 
     def dene():
+        """Anahtar doğrulama: Sadece 14 haneli formatlı key kabul eder."""
         girdi = e_key.get().strip().upper()
-        # Sadece formatlı key (A1B2-C3D4-E5F6) kabul edilecek
+        # Sadece 14 haneli formatlı key (A1B2-C3D4-E5F6) kabul edilir
         Expected = anahtar_uret(kod)
         if girdi == Expected:
             ayar(db, "lisans_musteri", kod)
@@ -80,6 +86,7 @@ def aktivasyon_formu(parent, db):
 
 
 def kilit_goster(db):
+    """Lisans kilit penceresi."""
     s = {}
     r = ctk.CTk()
     r.title("CrmPro — Lisans")

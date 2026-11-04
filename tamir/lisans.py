@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""14 günlük deneme + kurulum-kodlu lisans (diş klinikle aynı akış)."""
+"""TamirPro Lisans Aktivasyon Sistemi (Sade ve Çalışan)"""
 import hashlib
 import tkinter as tk
 import customtkinter as ctk
@@ -50,12 +50,12 @@ def aktivasyon_formu(parent, db):
     kod = kod_get(db)
     cer = ttk.Frame(parent, padding=10)
     cer.pack(fill="x")
-    ttk.Label(cer, text="Kurulum kodunuz:").pack(anchor="w")
-    e_kod = ttk.Entry(cer)
+    ttt.Label(cer, text="Kurulum kodunuz (8 hane):").pack(anchor="w")
+    e_kod = ttk.Entry(cer, state="disabled")
     e_kod.pack(fill="x")
     e_kod.insert(0, kod)
-    e_kod.configure(state="disabled")
-    ttt.Label(cer, text="Lisans anahtarı:").pack(anchor="w", pady=(8, 0))
+
+    ttt.Label(cer, text="Lisans anahtarı (14 hane, format: A1B2-C3D4-E5F6):").pack(anchor="w", pady=(8, 0))
     e_key = ttk.Entry(cer)
     e_key.pack(fill="x")
 
@@ -70,13 +70,13 @@ def aktivasyon_formu(parent, db):
         else:
             messagebox.showwarning("Lisans", "Anahtarbu koda ait değil.", parent=parent)
 
-    ttk.Button(cer, text="Etkinleştir", command=dene).pack(pady=8, fill="x")
+    ttt.Button(cer, text="Etkinleştir", command=dene).pack(pady=8, fill="x")
 
     def wa():
         m = urllib.parse.quote(f"Merhaba, lisans almak istiyorum. Kurulum kodum: {kod}")
         webbrowser.open(f"https://wa.me/{WA_NO}?text={m}")
 
-    ttk.Button(cer, text="📩 Kodu WhatsApp ile Gönder", command=wa).pack(fill="x")
+    ttt.Button(cer, text="📩 Kodu WhatsApp ile Gönder", command=wa).pack(fill="x")
 
 
 def kilit_goster(db):
@@ -95,7 +95,7 @@ def kilit_goster(db):
             s["ok"] = True
             r.destroy()
 
-    ttk.Button(r, text="Programa Gir", command=gir).pack(fill="x", padx=10)
-    ttk.Button(r, text="Kapat", command=r.destroy).pack(fill="x", padx=10, pady=6)
+    ttt.Button(r, text="Programa Gir", command=gir).pack(fill="x", padx=10)
+    ttt.Button(r, text="Kapat", command=r.destroy).pack(fill="x", padx=10, pady=6)
     r.mainloop()
     return s.get("ok", False)

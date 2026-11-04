@@ -1,4 +1,5 @@
 # -*- coding: utf-8 -*-
+"""ErpPro Lisans Aktivasyon Sistemi (Sade ve Çalışan)"""
 import hashlib
 import tkinter as tk
 import customtkinter as ctk
@@ -11,8 +12,7 @@ from tkinter import messagebox
 from .modern import ttk
 
 from .sabitler import DENEME_GUN, LISANS_SECRET, LISANS_TEL, TARIH_FMT, WA_NO
-# ValueError Python built-in, except bloğu için burada tanımlıyoruz
-_ValueError = ValueError
+from .yardim import ayar
 
 
 def kod_get(db):
@@ -39,7 +39,7 @@ def durum(db):
         return {"tip": "deneme", "kalan": DENEME_GUN, "kilitli": False}
     try:
         gecen = (bugun - datetime.strptime(ilk, TARIH_FMT).date()).days
-    except _ValueError:
+    except ValueError:
         return {"tip": "deneme", "kalan": 0, "kilitli": True}
     if gecen < 0 or DENEME_GUN - gecen <= 0:
         return {"tip": "deneme", "kalan": 0, "kilitli": True}
@@ -50,12 +50,12 @@ def aktivasyon_formu(parent, db):
     kod = kod_get(db)
     cer = ttk.Frame(parent, padding=10)
     cer.pack(fill="x")
-    ttk.Label(cer, text="Kurulum kodunuz:").pack(anchor="w")
-    e_kod = ttk.Entry(cer)
+    ttk.Label(cer, text="Kurulum kodunuz (8 hane):").pack(anchor="w")
+    e_kod = ttk.Entry(cer, state="disabled")
     e_kod.pack(fill="x")
     e_kod.insert(0, kod)
-    e_kod.configure(state="disabled")
-    ttk.Label(cer, text="Lisans anahtarı:").pack(anchor="w", pady=(8, 0))
+
+    ttt.Label(cer, text="Lisans anahtarı (14 hane, format: A1B2-C3D4-E5F6):").pack(anchor="w", pady=(8, 0))
     e_key = ttk.Entry(cer)
     e_key.pack(fill="x")
 
