@@ -1,0 +1,1954 @@
+<!DOCTYPE html>
+<html lang="tr" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="dark">
+    <title>Fulin Yazılım | Kurumsal Web Tasarım, Özel Yazılım ve Servis Takip Sistemleri</title>
+    <meta name="description" content="Fulin Yazılım ile işletmenizi dijital geleceğe taşıyın. Kurumsal web siteleri, özel kayıt ve takip yazılımları, otomotiv ve sanayi çözümleri. Hemen teklif alın.">
+    <meta name="keywords" content="Fulin Yazılım, kurumsal web sitesi, özel yazılım, servis kayıt sistemi, Fulin Garage, web tasarım, takip yazılımı, dijital dönüşüm">
+    <meta name="author" content="Fulin Yazılım">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://fulinyazilim.com.tr/">
+
+    <!-- Open Graph / Sosyal Medya Paylaşım Etiketleri -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="tr_TR">
+    <meta property="og:site_name" content="Fulin Yazılım">
+    <meta property="og:title" content="Fulin Yazılım | İşletmenizi Dijital Geleceğe Taşıyoruz">
+    <meta property="og:description" content="Kurumsal web siteleri, özel yazılımlar ve işletmenize özel yönetim & kayıt sistemleri.">
+    <meta property="og:url" content="https://fulinyazilim.com.tr/">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=1200&q=80">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Fulin Yazılım | Web Tasarım & Özel Yazılım Çözümleri">
+    <meta name="twitter:description" content="İşletmenize özel web siteleri, kayıt & takip yazılımları ve profesyonel dijital çözümler.">
+
+    <!-- Yapılandırılmış Veri (JSON-LD Schema) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Fulin Yazılım",
+      "url": "https://fulinyazilim.com.tr",
+      "telephone": "+90-551-194-78-40",
+      "email": "fulinyazilim@outlook.com",
+      "sameAs": [
+        "https://www.linkedin.com/in/osmanefe60",
+        "https://www.instagram.com/fu_lin.tr"
+      ],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+90-551-194-78-40",
+        "contactType": "customer service",
+        "areaServed": "TR",
+        "availableLanguage": "Turkish"
+      }
+    }
+    </script>
+
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        fulin: {
+                            bg: '#060A12',
+                            card: '#0C1322',
+                            cardHover: '#111B30',
+                            blue: '#1677FF',
+                            blueGlow: '#2997FF',
+                            cyan: '#00D2FF',
+                            border: 'rgba(255, 255, 255, 0.08)',
+                        }
+                    },
+                    boxShadow: {
+                        'neon': '0 0 25px rgba(22, 119, 255, 0.45)',
+                        'neon-sm': '0 0 15px rgba(22, 119, 255, 0.3)',
+                        'card': '0 10px 30px -10px rgba(0, 0, 0, 0.7)',
+                        'wa': '0 0 25px rgba(37, 211, 102, 0.45)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html, body {
+            background-color: #060A12;
+            color: #F8FAFC;
+            overflow-x: hidden;
+        }
+
+        /* Arka plan dijital ızgara ve mavi ışık efektleri */
+        .hero-grid-bg {
+            background-image:
+                radial-gradient(circle at 72% 45%, rgba(22, 119, 255, 0.22) 0%, rgba(6, 10, 18, 0) 55%),
+                linear-gradient(to right, rgba(22, 119, 255, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(22, 119, 255, 0.04) 1px, transparent 1px);
+            background-size: 100% 100%, 48px 48px, 48px 48px;
+        }
+
+        /* Cam efekti (Glassmorphism) */
+        .glass-card {
+            background: linear-gradient(145deg, rgba(14, 22, 38, 0.85) 0%, rgba(9, 14, 25, 0.92) 100%);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(41, 151, 255, 0.45);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px -8px rgba(22, 119, 255, 0.25);
+        }
+
+        /* Hologram HUD animasyonu */
+        @keyframes pulseSlow {
+            0%, 100% { opacity: 0.75; transform: translateY(0px); }
+            50% { opacity: 1; transform: translateY(-5px); }
+        }
+        .hud-float {
+            animation: pulseSlow 5s ease-in-out infinite;
+        }
+        .hud-float-delay {
+            animation: pulseSlow 6s ease-in-out 1.5s infinite;
+        }
+
+        /* Özel kaydırma çubuğu */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #060A12;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1E293B;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #1677FF;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-fulin-blue selection:text-white">
+
+    <!-- Bildirim Toast Mesajı -->
+    <div id="toastNotification" role="status" aria-live="polite" class="fixed bottom-24 sm:bottom-6 right-4 sm:right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none max-w-sm">
+        <div class="flex items-center gap-3 bg-[#0E172A] border border-fulin-blue/50 text-white px-4 py-3.5 rounded-2xl shadow-neon">
+            <div class="w-8 h-8 rounded-full bg-fulin-blue/20 flex items-center justify-center text-fulin-blueGlow shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+            </div>
+            <div>
+                <p id="toastTitle" class="text-sm font-semibold">İşlem Başarılı</p>
+                <p id="toastMessage" class="text-xs text-slate-300">Talebiniz tarafımıza iletildi.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SABİT WHATSAPP DOĞRUDAN İLETİŞİM BUTONU -->
+    <a
+        href="https://wa.me/905511947840?text=Merhaba%20Fulin%20Yaz%C4%B1l%C4%B1m%2C%20web%20sitesi%20veya%20yaz%C4%B1l%C4%B1m%20projem%20i%C3%A7in%20bilgi%20almak%20istiyorum."
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="WhatsApp ile Doğrudan İletişime Geç"
+        class="fixed bottom-5 right-5 z-40 group flex items-center gap-2.5 bg-[#25D366] hover:bg-[#20bd5a] text-white font-semibold text-sm px-4 py-3.5 rounded-full shadow-wa transition-all duration-300 hover:scale-105 active:scale-95"
+    >
+        <svg class="w-6 h-6 fill-current shrink-0" viewBox="0 0 24 24">
+            <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.02c-.24.68-1.4 1.3-1.92 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.19-4.94-4.38-.15-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.59-.36.79-.36.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.83 2.03.9 2.18.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.71.81 2.01.95.29.15.49.22.56.34.07.12.07.71-.17 1.39z"/>
+        </svg>
+        <span class="hidden sm:inline">WhatsApp Destek</span>
+    </a>
+
+    <!-- ÜST MENÜ (NAVBAR) -->
+    <header class="sticky top-0 z-40 w-full backdrop-blur-md bg-[#060A12]/80 border-b border-white/[0.06]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+
+                <!-- Sol: Logo -->
+                <a href="#anasayfa" class="flex items-center gap-3 group focus:outline-none">
+                    <div class="w-10 h-10 flex items-center justify-center">
+                        <svg viewBox="0 0 44 44" fill="none" class="w-10 h-10 transition-transform duration-300 group-hover:scale-105" aria-hidden="true">
+                            <defs>
+                                <linearGradient id="logoGrad" x1="0" y1="0" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#38BDF8"/>
+                                    <stop offset="100%" stop-color="#1677FF"/>
+                                </linearGradient>
+                            </defs>
+                            <path d="M12 8H36L31 15H17L15 20H29L25 26H13L9 37H2L10 11C10.5 9.2 11.2 8 12 8Z" fill="url(#logoGrad)"/>
+                            <path d="M14 31H24L21 36H12L14 31Z" fill="#38BDF8" fill-opacity="0.7"/>
+                        </svg>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-display font-extrabold text-xl tracking-wider text-white leading-none">FULİN</span>
+                        <span class="text-[10px] font-medium tracking-[0.28em] text-slate-300 mt-1">YAZILIM</span>
+                    </div>
+                </a>
+
+                <!-- Orta: Masaüstü Navigasyon -->
+                <nav aria-label="Ana Menü" class="hidden md:flex items-center gap-8">
+                    <a href="#anasayfa" class="relative py-2 text-sm font-medium text-fulin-blueGlow transition-colors">
+                        Ana Sayfa
+                        <span class="absolute bottom-0 left-0 w-full h-0.5 bg-fulin-blueGlow rounded-full shadow-neon-sm"></span>
+                    </a>
+
+                    <!-- Hizmetler Dropdown -->
+                    <div class="relative group">
+                        <a href="#hizmetler" class="flex items-center gap-1.5 py-2 text-sm font-medium text-slate-300 hover:text-white transition-colors">
+                            <span>Hizmetler</span>
+                            <svg class="w-4 h-4 text-slate-400 group-hover:rotate-180 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                            </svg>
+                        </a>
+                        <div class="absolute left-0 top-full pt-2 w-64 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
+                            <div class="glass-card rounded-2xl p-2 shadow-2xl border border-white/10">
+                                <a href="#hizmetler" class="flex items-center gap-3 p-2.5 rounded-xl hover:bg-white/5 transition-colors">
+                                    <span class="w-8 h-8 rounded-lg bg-fulin-blue/15 text-fulin-blueGlow flex items-center justify-center shrink-0">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                                    </span>
+                                    <div>
+                                        <p class="text-xs font-semibold text-white">Kurumsal Web Siteleri</p>
+                                        <p class="text-[11px] text-slate-400">Modern dijital vitrinler</p>
+                                    </div>
+                                </a>
+                                <a href="#hizmetler" class="flex items-center gap-3 p-2.5 rounded-xl hover:bg-white/5 transition-colors">
+                                    <span class="w-8 h-8 rounded-lg bg-fulin-blue/15 text-fulin-blueGlow flex items-center justify-center shrink-0">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+                                    </span>
+                                    <div>
+                                        <p class="text-xs font-semibold text-white">Özel Yazılım Çözümleri</p>
+                                        <p class="text-[11px] text-slate-400">İş süreçlerine özel otomasyon</p>
+                                    </div>
+                                </a>
+                                <a href="#fiyatlar-kayit-sistemi" class="flex items-center gap-3 p-2.5 rounded-xl hover:bg-white/5 transition-colors">
+                                    <span class="w-8 h-8 rounded-lg bg-fulin-blue/15 text-fulin-blueGlow flex items-center justify-center shrink-0">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+                                    </span>
+                                    <div>
+                                        <p class="text-xs font-semibold text-white">Yönetim & Takip Sistemleri</p>
+                                        <p class="text-[11px] text-slate-400">CRM, ERP ve servis takibi</p>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="#projeler" class="py-2 text-sm font-medium text-slate-300 hover:text-white transition-colors">Projeler</a>
+                    <a href="#fiyatlar" class="py-2 text-sm font-medium text-slate-300 hover:text-white transition-colors">Fiyatlar</a>
+                    <a href="#hakkimizda" class="py-2 text-sm font-medium text-slate-300 hover:text-white transition-colors">Hakkımızda</a>
+                    <a href="#iletisim" class="py-2 text-sm font-medium text-slate-300 hover:text-white transition-colors">İletişim</a>
+                </nav>
+
+                <!-- Sağ: Teklif Al Butonu & Mobil Menü -->
+                <div class="flex items-center gap-2.5 sm:gap-3">
+                    <button type="button" onclick="openModal('teklif')" class="hidden sm:inline-flex items-center gap-2 bg-gradient-to-r from-fulin-blue to-[#2589FF] hover:from-[#2589FF] hover:to-fulin-blue text-white text-sm font-semibold px-5 py-2.5 rounded-full shadow-neon transition-all duration-300 active:scale-95">
+                        <span>Teklif Al</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                        </svg>
+                    </button>
+
+                    <button type="button" id="mobileMenuBtn" aria-label="Menüyü Aç" aria-expanded="false" class="md:hidden p-2.5 rounded-xl text-slate-200 hover:bg-white/10 transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobil Açılır Menü -->
+        <div id="mobileMenu" class="hidden md:hidden bg-[#080D18] border-b border-white/10 px-4 pt-3 pb-6 space-y-2">
+            <a href="#anasayfa" class="mobile-link block px-4 py-2.5 rounded-xl bg-fulin-blue/15 text-fulin-blueGlow font-medium text-sm">Ana Sayfa</a>
+            <a href="#hizmetler" class="mobile-link block px-4 py-2.5 rounded-xl text-slate-300 hover:bg-white/5 font-medium text-sm">Hizmetler</a>
+            <a href="#projeler" class="mobile-link block px-4 py-2.5 rounded-xl text-slate-300 hover:bg-white/5 font-medium text-sm">Projeler</a>
+            <a href="#fiyatlar" class="mobile-link block px-4 py-2.5 rounded-xl text-slate-300 hover:bg-white/5 font-medium text-sm">Fiyatlar</a>
+            <a href="#hakkimizda" class="mobile-link block px-4 py-2.5 rounded-xl text-slate-300 hover:bg-white/5 font-medium text-sm">Hakkımızda</a>
+            <a href="#iletisim" class="mobile-link block px-4 py-2.5 rounded-xl text-slate-300 hover:bg-white/5 font-medium text-sm">İletişim</a>
+            <div class="pt-2 grid grid-cols-1 gap-2.5">
+                <button type="button" onclick="openModal('teklif')" class="w-full flex items-center justify-center gap-2 bg-fulin-blue text-white text-sm font-semibold py-3 rounded-full shadow-neon">
+                    <span>Teklif Al</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- HERO BÖLÜMÜ VE HİZMET KARTLARI -->
+        <section id="anasayfa" class="relative hero-grid-bg pt-8 pb-14 lg:pt-14 lg:pb-16 overflow-hidden">
+
+            <div class="absolute inset-0 pointer-events-none select-none overflow-hidden">
+                <div class="absolute right-0 top-0 w-full lg:w-[68%] h-[560px] lg:h-[640px] opacity-55 sm:opacity-65">
+                    <img
+                        src="https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=1600&q=85"
+                        onerror="this.src='https://placehold.co/1200x700/060A12/1677FF?text=FULIN+YAZILIM+DIGITAL+AUTO'"
+                        alt="Fulin Yazılım dijital otomotiv ve yazılım teknolojileri arayüzü"
+                        class="w-full h-full object-cover object-center mix-blend-lighten filter contrast-125 brightness-90"
+                    >
+                    <div class="absolute inset-0 bg-gradient-to-r from-[#060A12] via-[#060A12]/80 to-transparent"></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#060A12] via-transparent to-[#060A12]/60"></div>
+                    <div class="absolute inset-0 bg-fulin-blue/15 mix-blend-color"></div>
+                </div>
+
+                <!-- Sağ Üst Dijital HUD Panelleri -->
+                <div class="hidden md:block absolute right-[5%] xl:right-[9%] top-12 w-[430px] h-[340px]">
+                    <div class="hud-float absolute left-0 top-2 w-36 h-40 rounded-xl border border-fulin-blueGlow/40 bg-[#09162E]/50 backdrop-blur-sm p-3 shadow-[0_0_25px_rgba(41,151,255,0.2)]">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="w-8 h-1 bg-fulin-blueGlow/60 rounded"></span>
+                            <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+                        </div>
+                        <svg viewBox="0 0 120 90" class="w-full h-24 stroke-fulin-blueGlow fill-none">
+                            <line x1="10" y1="80" x2="110" y2="80" stroke-opacity="0.4" stroke-width="1"/>
+                            <line x1="10" y1="10" x2="10" y2="80" stroke-opacity="0.4" stroke-width="1"/>
+                            <path d="M12 72 L28 58 L42 64 L58 35 L74 42 L92 18 L108 24" stroke-width="2" stroke="#38BDF8"/>
+                            <path d="M12 72 L28 58 L42 64 L58 35 L74 42 L92 18 L108 24 L108 80 L12 80 Z" fill="url(#hudChart)" stroke="none"/>
+                            <defs>
+                                <linearGradient id="hudChart" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.35"/>
+                                    <stop offset="100%" stop-color="#1677FF" stop-opacity="0"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+
+                    <div class="hud-float-delay absolute right-0 top-0 w-64 h-40 rounded-xl border border-fulin-blueGlow/45 bg-[#09162E]/55 backdrop-blur-sm p-3.5 shadow-[0_0_30px_rgba(41,151,255,0.25)]">
+                        <div class="flex justify-between items-center text-[9px] text-cyan-300/80 font-mono mb-1">
+                            <span>SYS.DIAGNOSTIC // v4.2</span>
+                            <span>ACTIVE</span>
+                        </div>
+                        <svg viewBox="0 0 240 100" fill="none" class="w-full h-24 stroke-[#38BDF8]">
+                            <path d="M22 68 H42 C45 56 63 56 66 68 H168 C171 56 189 56 192 68 H215 C219 68 221 63 220 57 L214 46 C210 42 195 39 175 37 L146 21 C134 16 105 16 88 21 L56 38 C38 40 24 44 20 53 L18 62 C18 66 20 68 22 68 Z" stroke-width="1.6"/>
+                            <path d="M68 38 L92 23 H138 L164 38 H68 Z" stroke-width="1.2" stroke-opacity="0.8"/>
+                            <line x1="115" y1="23" x2="115" y2="66" stroke-width="1" stroke-opacity="0.6"/>
+                            <circle cx="54" cy="68" r="13" stroke-width="1.6"/>
+                            <circle cx="54" cy="68" r="6" stroke-width="1"/>
+                            <circle cx="180" cy="68" r="13" stroke-width="1.6"/>
+                            <circle cx="180" cy="68" r="6" stroke-width="1"/>
+                        </svg>
+                    </div>
+
+                    <div class="hud-float absolute right-6 top-44 w-28 h-28 rounded-xl border border-fulin-blueGlow/40 bg-[#09162E]/55 backdrop-blur-sm flex items-center justify-center shadow-[0_0_25px_rgba(41,151,255,0.25)]">
+                        <svg class="w-16 h-16 text-[#38BDF8] animate-[spin_18s_linear_infinite]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ana İçerik Konteyneri -->
+            <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+                <!-- Sol Hero Metin Bloğu -->
+                <div class="max-w-2xl pt-2 pb-12 lg:pb-16">
+                    <div class="inline-flex items-center gap-2.5 mb-5">
+                        <span class="w-4 h-1 rounded-full bg-fulin-blueGlow shadow-neon-sm"></span>
+                        <span class="text-xs sm:text-sm font-semibold tracking-wide">
+                            <span class="text-fulin-blueGlow">FU-LİN</span>
+                            <span class="text-slate-500 mx-1.5">|</span>
+                            <span class="text-slate-300">Dijital Çözümler</span>
+                        </span>
+                    </div>
+
+                    <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[58px] leading-[1.12] tracking-tight text-white mb-6">
+                        İşletmenizi<br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#2997FF] via-[#1677FF] to-[#38BDF8]">dijital geleceğe</span><br>
+                        taşıyoruz.
+                    </h1>
+
+                    <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-lg mb-8 font-normal">
+                        Web siteleri, özel yazılımlar ve işletmenize değer katan dijital çözümler.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 sm:gap-4">
+                        <a href="#projeler" class="inline-flex items-center justify-center gap-2.5 bg-gradient-to-r from-fulin-blue to-[#2589FF] hover:from-[#2589FF] hover:to-fulin-blue text-white font-semibold text-sm sm:text-base px-7 py-3.5 rounded-full shadow-neon transition-all duration-300 active:scale-95">
+                            <span>Projelerimizi İncele</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                            </svg>
+                        </a>
+
+                        <button type="button" onclick="openModal('gorusme')" class="inline-flex items-center justify-center gap-2.5 bg-[#0B1221]/80 hover:bg-[#131F38] text-white border border-white/15 hover:border-fulin-blueGlow/50 font-medium text-sm sm:text-base px-7 py-3.5 rounded-full backdrop-blur-md transition-all duration-300 active:scale-95">
+                            <span class="w-5 h-5 rounded-full border border-slate-300 flex items-center justify-center">
+                                <svg class="w-2.5 h-2.5 fill-current ml-0.5" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                            </span>
+                            <span>Ücretsiz Görüşme</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 3'lü Hizmet Kartları -->
+                <div id="hizmetler" class="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6">
+
+                    <!-- Kart 1: Kurumsal Web Siteleri -->
+                    <div role="button" tabindex="0" onclick="openServiceDetail('Kurumsal Web Siteleri', 'Modern, hızlı, SEO uyumlu ve tüm cihazlarda kusursuz çalışan kurumsal web siteleri ile markanızın dijital prestijini zirveye taşıyoruz.')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}" class="glass-card rounded-2xl p-6 cursor-pointer group flex items-center justify-between gap-4">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-fulin-blue/10 border border-fulin-blue/25 flex items-center justify-center text-fulin-blueGlow shrink-0 group-hover:scale-110 group-hover:bg-fulin-blue/20 transition-all">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h2 class="font-display font-bold text-base sm:text-lg text-white group-hover:text-fulin-blueGlow transition-colors">
+                                    Kurumsal Web Siteleri
+                                </h2>
+                                <p class="text-xs sm:text-sm text-slate-400 mt-1.5 leading-relaxed">
+                                    İşletmenizin dijital vitrini için modern ve profesyonel web siteleri.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="w-8 h-8 rounded-full border border-white/10 flex items-center justify-center text-slate-400 group-hover:border-fulin-blueGlow group-hover:text-white group-hover:bg-fulin-blue transition-all shrink-0 self-end">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                        </div>
+                    </div>
+
+                    <!-- Kart 2: Özel Yazılım Çözümleri -->
+                    <div role="button" tabindex="0" onclick="openServiceDetail('Özel Yazılım Çözümleri', 'İşletmenizin kendine has iş akışlarına %100 uyum sağlayan, ölçeklenebilir ve güvenli web & masaüstü özel yazılımlar geliştiriyoruz.')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}" class="glass-card rounded-2xl p-6 cursor-pointer group flex items-center justify-between gap-4">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-fulin-blue/10 border border-fulin-blue/25 flex items-center justify-center text-fulin-blueGlow shrink-0 group-hover:scale-110 group-hover:bg-fulin-blue/20 transition-all">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h2 class="font-display font-bold text-base sm:text-lg text-white group-hover:text-fulin-blueGlow transition-colors">
+                                    Özel Yazılım Çözümleri
+                                </h2>
+                                <p class="text-xs sm:text-sm text-slate-400 mt-1.5 leading-relaxed">
+                                    İhtiyacınıza özel yazılımlar ile iş süreçlerinizi kolaylaştırın.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="w-8 h-8 rounded-full border border-white/10 flex items-center justify-center text-slate-400 group-hover:border-fulin-blueGlow group-hover:text-white group-hover:bg-fulin-blue transition-all shrink-0 self-end">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                        </div>
+                    </div>
+
+                    <!-- Kart 3: Yönetim & Takip Sistemleri -->
+                    <div role="button" tabindex="0" onclick="openServiceDetail('Yönetim & Takip Sistemleri', 'Stok, müşteri, araç servis geçmişi, yedek parça-işçilik kalemleri ve finansal raporları tek panelden yönetmenizi sağlayan akıllı kayıt sistemleri.')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}" class="glass-card rounded-2xl p-6 cursor-pointer group flex items-center justify-between gap-4">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-fulin-blue/10 border border-fulin-blue/25 flex items-center justify-center text-fulin-blueGlow shrink-0 group-hover:scale-110 group-hover:bg-fulin-blue/20 transition-all">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h2 class="font-display font-bold text-base sm:text-lg text-white group-hover:text-fulin-blueGlow transition-colors">
+                                    Yönetim & Takip Sistemleri
+                                </h2>
+                                <p class="text-xs sm:text-sm text-slate-400 mt-1.5 leading-relaxed">
+                                    İşletmenizi daha verimli yönetmeniz için güçlü takip sistemleri.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="w-8 h-8 rounded-full border border-white/10 flex items-center justify-center text-slate-400 group-hover:border-fulin-blueGlow group-hover:text-white group-hover:bg-fulin-blue transition-all shrink-0 self-end">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- SEKTÖR VURGU BANDI -->
+        <section id="sektorler" class="relative border-y border-white/[0.07] bg-gradient-to-r from-[#070D19] via-[#0D1930] to-[#070D19] py-6 sm:py-7">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col lg:flex-row items-center justify-between gap-6">
+
+                    <div class="flex items-center gap-3.5 text-center lg:text-left">
+                        <span class="hidden sm:block w-1.5 h-7 rounded-full bg-fulin-blueGlow shadow-neon-sm"></span>
+                        <h2 class="font-display font-bold text-xl sm:text-2xl text-white">
+                            Sektörünüz ne olursa olsun <span class="text-fulin-blueGlow">yanınızdayız</span>
+                        </h2>
+                    </div>
+
+                    <div class="grid grid-cols-3 sm:flex items-center gap-3 sm:gap-8 lg:gap-12 w-full lg:w-auto">
+
+                        <div class="flex flex-col sm:flex-row items-center justify-center gap-2.5 sm:gap-3.5 p-3 sm:p-0 rounded-xl bg-white/[0.03] sm:bg-transparent border border-white/[0.06] sm:border-0">
+                            <svg class="w-7 h-7 text-fulin-blueGlow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M5 17h14M6 17a2 2 0 11-4 0 2 2 0 014 0zm14 0a2 2 0 11-4 0 2 2 0 014 0zM4 11l2-5h12l2 5M3 11h18v4H3v-4z"/>
+                            </svg>
+                            <span class="text-xs sm:text-base font-medium text-slate-200">Otomotiv</span>
+                        </div>
+
+                        <div class="hidden sm:block h-7 w-px bg-white/10"></div>
+
+                        <div class="flex flex-col sm:flex-row items-center justify-center gap-2.5 sm:gap-3.5 p-3 sm:p-0 rounded-xl bg-white/[0.03] sm:bg-transparent border border-white/[0.06] sm:border-0">
+                            <svg class="w-7 h-7 text-fulin-blueGlow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+                            </svg>
+                            <span class="text-xs sm:text-base font-medium text-slate-200">Sanayi</span>
+                        </div>
+
+                        <div class="hidden sm:block h-7 w-px bg-white/10"></div>
+
+                        <div class="flex flex-col sm:flex-row items-center justify-center gap-2.5 sm:gap-3.5 p-3 sm:p-0 rounded-xl bg-white/[0.03] sm:bg-transparent border border-white/[0.06] sm:border-0">
+                            <svg class="w-7 h-7 text-fulin-blueGlow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M3 3h18v4H3V3zm2 4v14h14V7M9 21v-6h6v6"/>
+                            </svg>
+                            <span class="text-xs sm:text-base font-medium text-slate-200">İşletmeler</span>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- HAKKIMIZDA VE REFERANS PROJELERİMİZ BÖLÜMÜ -->
+        <section id="hakkimizda" class="relative py-20 lg:py-28 bg-[#060A12] border-b border-white/[0.06] overflow-hidden">
+            <div class="absolute inset-0 pointer-events-none">
+                <div class="absolute top-1/3 right-0 w-[450px] h-[450px] bg-fulin-blue/10 blur-[140px] rounded-full"></div>
+            </div>
+
+            <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+
+                    <!-- Sol Kolon (5 Kolon): Hakkımızda Yazısı & Kurumsal Değerler -->
+                    <div class="lg:col-span-5 space-y-6 lg:sticky lg:top-28">
+                        <div class="inline-flex items-center gap-2.5">
+                            <span class="w-4 h-1 rounded-full bg-fulin-blueGlow shadow-neon-sm"></span>
+                            <span class="text-xs font-bold tracking-[0.2em] text-fulin-blueGlow uppercase">HAKKIMIZDA</span>
+                        </div>
+
+                        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white leading-tight">
+                            İşletmelerin Dijital Dönüşümünde <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#2997FF] to-[#38BDF8]">Güvenilir Çözüm Ortağınız</span>
+                        </h2>
+
+                        <div class="space-y-4 text-slate-300 text-sm sm:text-base leading-relaxed">
+                            <p>
+                                <strong class="text-white">Fulin Yazılım</strong> olarak; işletmelerin dijital dünyada güçlü, modern ve sürdürülebilir bir varlık oluşturması için yüksek standartlarda web tasarım ve işletmelere özel kayıt/yönetim yazılımları geliştiriyoruz.
+                            </p>
+                            <p>
+                                Otomotiv, elektrik-elektronik, sanayi ve hizmet sektörlerindeki saha tecrübemizi modern yazılım mimarileriyle birleştirerek hem kurumsal web siteleri hem de servis kayıt, plaka-müşteri takip ve finansal raporlama sistemleri inşa ediyoruz.
+                            </p>
+                        </div>
+
+                        <!-- Öne Çıkan Özellikler Grid -->
+                        <div class="grid grid-cols-3 gap-2.5 sm:gap-3 pt-2">
+                            <div class="glass-card rounded-2xl p-3.5 sm:p-4 border border-white/10">
+                                <span class="block font-display font-extrabold text-lg sm:text-2xl text-fulin-blueGlow">%100</span>
+                                <span class="text-[11px] sm:text-xs text-slate-400 mt-1 block">Mobil & SEO Uyumlu</span>
+                            </div>
+                            <div class="glass-card rounded-2xl p-3.5 sm:p-4 border border-white/10">
+                                <span class="block font-display font-extrabold text-lg sm:text-2xl text-fulin-blueGlow">Özel</span>
+                                <span class="text-[11px] sm:text-xs text-slate-400 mt-1 block">Kayıt & Takip Yazılımları</span>
+                            </div>
+                            <div class="glass-card rounded-2xl p-3.5 sm:p-4 border border-white/10">
+                                <span class="block font-display font-extrabold text-lg sm:text-2xl text-fulin-blueGlow">7/24</span>
+                                <span class="text-[11px] sm:text-xs text-slate-400 mt-1 block">Kesintisiz Destek</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sağ Kolon (7 Kolon): Tamamlanan Referans Projelerimiz -->
+                    <div id="projeler" class="lg:col-span-7 space-y-5">
+                        <div class="flex items-center justify-between flex-wrap gap-2">
+                            <div>
+                                <span class="text-xs font-semibold uppercase tracking-wider text-fulin-blueGlow">REFERANS ÇALIŞMALARIMIZ</span>
+                                <h3 class="font-display font-bold text-xl sm:text-2xl text-white mt-1">Tamamlanan Web & Yazılım Projelerimiz</h3>
+                            </div>
+                            <span class="text-xs text-slate-400 bg-white/[0.04] border border-white/10 px-3 py-1.5 rounded-full">3 Aktif Referans</span>
+                        </div>
+
+                        <!-- Proje 1: Canaz Elektrik (Web Sitesi) -->
+                        <div class="glass-card rounded-3xl p-6 border border-white/10 hover:border-fulin-blueGlow/50 group">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                                <div class="space-y-2">
+                                    <div class="flex flex-wrap items-center gap-2">
+                                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-fulin-blue/20 text-fulin-blueGlow border border-fulin-blue/30">Kurumsal Web Sitesi</span>
+                                        <span class="flex items-center gap-1.5 text-[11px] text-emerald-400">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                                            Yayında
+                                        </span>
+                                    </div>
+                                    <h4 class="font-display font-bold text-xl text-white group-hover:text-fulin-blueGlow transition-colors">
+                                        Canaz Elektrik
+                                    </h4>
+                                    <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                                        Elektrik taahhüt, endüstriyel otomasyon ve mühendislik hizmetleri için özel olarak geliştirilen; hızlı, modern kurumsal tanıtım ve teklif odaklı web sitesi.
+                                    </p>
+                                    <div class="pt-1 flex items-center gap-2 text-xs font-mono text-slate-300">
+                                        <svg class="w-4 h-4 text-fulin-blueGlow" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg>
+                                        <span>www.canazelektirik.com</span>
+                                    </div>
+                                </div>
+
+                                <a href="https://www.canazelektirik.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-fulin-blue/15 hover:bg-fulin-blue text-white border border-fulin-blueGlow/40 font-semibold text-xs sm:text-sm px-5 py-3 rounded-full transition-all duration-300 shrink-0">
+                                    <span>Siteyi Ziyaret Et</span>
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Proje 2: Altıntaş Servis (Web Sitesi) -->
+                        <div class="glass-card rounded-3xl p-6 border border-white/10 hover:border-fulin-blueGlow/50 group">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                                <div class="space-y-2">
+                                    <div class="flex flex-wrap items-center gap-2">
+                                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-cyan-500/15 text-cyan-300 border border-cyan-400/30">Otomotiv & Teknik Servis Web</span>
+                                        <span class="flex items-center gap-1.5 text-[11px] text-emerald-400">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                                            Yayında
+                                        </span>
+                                    </div>
+                                    <h4 class="font-display font-bold text-xl text-white group-hover:text-fulin-blueGlow transition-colors">
+                                        Altıntaş Servis — Kurumsal Web Sitesi
+                                    </h4>
+                                    <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                                        Profesyonel araç bakım, onarım ve servis hizmetleri için tasarlanan; mobil uyumlu, müşteri odaklı hizmet vitrini ve doğrudan randevu/iletişim entegrasyonlu web platformu.
+                                    </p>
+                                    <div class="pt-1 flex items-center gap-2 text-xs font-mono text-slate-300">
+                                        <svg class="w-4 h-4 text-fulin-blueGlow" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg>
+                                        <span>www.altintasservis.com</span>
+                                    </div>
+                                </div>
+
+                                <a href="https://www.altintasservis.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-fulin-blue/15 hover:bg-fulin-blue text-white border border-fulin-blueGlow/40 font-semibold text-xs sm:text-sm px-5 py-3 rounded-full transition-all duration-300 shrink-0">
+                                    <span>Siteyi Ziyaret Et</span>
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Proje 3: Fulin Garage — Servis Kayıt Sistemi -->
+                        <div class="glass-card rounded-3xl p-6 border border-fulin-blueGlow/40 bg-gradient-to-br from-[#0E1930]/95 to-[#080E1C]/95 group">
+                            <div class="space-y-4">
+                                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                    <div class="space-y-1.5">
+                                        <div class="flex flex-wrap items-center gap-2">
+                                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-fulin-blue text-white shadow-neon-sm">Özel Kayıt & Takip Yazılımı</span>
+                                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-white/10 text-cyan-300">Altıntaş Servis İçin Geliştirildi</span>
+                                        </div>
+                                        <h4 class="font-display font-bold text-xl text-white group-hover:text-fulin-blueGlow transition-colors">
+                                            Fulin Garage — Servis Kayıt Sistemi
+                                        </h4>
+                                    </div>
+
+                                    <div class="flex items-center gap-2 shrink-0">
+                                        <a href="#fiyatlar-kayit-sistemi" class="inline-flex items-center justify-center gap-1.5 bg-white/5 hover:bg-white/10 text-cyan-300 border border-cyan-400/30 font-semibold text-xs px-4 py-2.5 rounded-full transition-all">
+                                            <span>Fiyatını Gör</span>
+                                        </a>
+                                        <button type="button" onclick="openSoftwareShowcase()" class="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-fulin-blue to-[#2589FF] hover:opacity-95 text-white font-semibold text-xs sm:text-sm px-5 py-2.5 rounded-full shadow-neon transition-all duration-300">
+                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                                            <span>Ekranları İncele</span>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                                    <strong class="text-white">Altıntaş Servis</strong> operasyonlarına özel olarak tasarlanan masaüstü servis yönetim yazılımı. Plaka, müşteri T.C./telefon, şase ve motor numarası ile araç kabulü; yedek parça ve işçilik kalemlerinin otomatik hesaplanması, geçmiş servis kayıtlarında plaka/tarih bazlı hızlı arama ve anlık ciro raporlama modüllerini tek arayüzde sunar.
+                                </p>
+
+                                <!-- Yazılımın Canlı Mini Önizleme Penceresi -->
+                                <div class="rounded-2xl overflow-hidden border border-white/15 bg-[#0F172A] shadow-xl">
+                                    <div class="bg-[#1E293B] px-3.5 py-2 flex flex-wrap items-center justify-between gap-2 border-b border-white/10">
+                                        <div class="flex items-center gap-2">
+                                            <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+                                            <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                                            <span class="text-[11px] font-medium text-slate-300 ml-1.5">Fulin Garage — Servis Kayıt Sistemi</span>
+                                        </div>
+                                        <div class="flex items-center gap-1 bg-[#0F172A] p-0.5 rounded-lg text-[10px]">
+                                            <button type="button" onclick="switchSoftwareTab('yeni')" id="tabBtnYeni" class="px-2.5 py-1 rounded-md bg-fulin-blue text-white font-semibold transition-colors">Yeni Kayıt</button>
+                                            <button type="button" onclick="switchSoftwareTab('kayitlar')" id="tabBtnKayitlar" class="px-2.5 py-1 rounded-md text-slate-400 hover:text-white transition-colors">Kayıtlar</button>
+                                            <button type="button" onclick="switchSoftwareTab('raporlar')" id="tabBtnRaporlar" class="px-2.5 py-1 rounded-md text-slate-400 hover:text-white transition-colors">Raporlar</button>
+                                        </div>
+                                    </div>
+
+                                    <div class="grid grid-cols-12 min-h-[195px]">
+                                        <div class="col-span-12 sm:col-span-3 bg-[#0B1120] p-3 border-b sm:border-b-0 sm:border-r border-white/10 flex flex-col justify-between">
+                                            <div>
+                                                <div class="mb-3 pb-2 border-b border-white/10">
+                                                    <p class="text-xs font-bold text-white flex items-center gap-1.5">
+                                                        <span class="w-2 h-2 rounded-full bg-rose-500"></span> Fulin Garage
+                                                    </p>
+                                                    <p class="text-[9px] text-slate-400 mt-0.5">Oto Tamir ve Bakım Servisi</p>
+                                                </div>
+                                                <div class="flex sm:flex-col gap-1 text-[11px] overflow-x-auto">
+                                                    <button type="button" onclick="switchSoftwareTab('yeni')" id="sideBtnYeni" class="whitespace-nowrap text-left px-2.5 py-1.5 rounded-lg bg-fulin-blue text-white font-medium">+ Yeni Kayıt</button>
+                                                    <button type="button" onclick="switchSoftwareTab('kayitlar')" id="sideBtnKayitlar" class="whitespace-nowrap text-left px-2.5 py-1.5 rounded-lg text-slate-400 hover:bg-white/5">Kayıtlar</button>
+                                                    <div class="hidden sm:block px-2.5 py-1.5 text-slate-500">Araçlar</div>
+                                                    <button type="button" onclick="switchSoftwareTab('raporlar')" id="sideBtnRaporlar" class="whitespace-nowrap text-left px-2.5 py-1.5 rounded-lg text-slate-400 hover:bg-white/5">Raporlar</button>
+                                                </div>
+                                            </div>
+                                            <span class="hidden sm:block text-[9px] text-slate-500">v1.0 • Özel Sürüm</span>
+                                        </div>
+
+                                        <div class="col-span-12 sm:col-span-9 bg-[#F1F5F9] text-slate-800 p-3.5 overflow-x-auto">
+
+                                            <!-- Sekme 1: Yeni Servis Kaydı -->
+                                            <div id="swPanelYeni" class="space-y-2.5 min-w-[300px]">
+                                                <div class="flex items-center justify-between">
+                                                    <span class="text-xs font-bold text-slate-900">Yeni Servis Kaydı</span>
+                                                    <span class="text-[10px] bg-white px-2 py-0.5 rounded border border-slate-200 text-slate-600">06.11.2026</span>
+                                                </div>
+                                                <div class="grid grid-cols-2 gap-1.5 text-[10px]">
+                                                    <div class="bg-white px-2 py-1 rounded border border-slate-200 text-slate-400">Plaka Giriniz...</div>
+                                                    <div class="bg-white px-2 py-1 rounded border border-slate-200 text-slate-400">Telefon No...</div>
+                                                    <div class="bg-white px-2 py-1 rounded border border-slate-200 text-slate-400">Müşteri Adı Soyadı...</div>
+                                                    <div class="bg-white px-2 py-1 rounded border border-slate-200 text-slate-400">Şase / Motor No...</div>
+                                                </div>
+                                                <div class="rounded overflow-hidden border border-slate-200 text-[10px]">
+                                                    <div class="bg-[#1D4ED8] text-white grid grid-cols-5 px-2 py-1 font-semibold">
+                                                        <span>No</span>
+                                                        <span>Kod No</span>
+                                                        <span>Yedek Parça</span>
+                                                        <span>Fiyat (₺)</span>
+                                                        <span>İşçilik (₺)</span>
+                                                    </div>
+                                                    <div class="bg-white grid grid-cols-5 px-2 py-1 text-slate-500 border-b border-slate-100">
+                                                        <span class="text-[#1D4ED8] font-bold">1</span>
+                                                        <span>—</span>
+                                                        <span>Periyodik Bakım Seti</span>
+                                                        <span>—</span>
+                                                        <span>—</span>
+                                                    </div>
+                                                </div>
+                                                <div class="flex items-center justify-between pt-0.5">
+                                                    <span class="text-[10px] font-bold text-slate-700">Genel Toplam:</span>
+                                                    <span class="bg-[#1D4ED8] text-white text-[10px] font-bold px-3 py-0.5 rounded">Otomatik Hesaplama</span>
+                                                </div>
+                                            </div>
+
+                                            <!-- Sekme 2: Geçmiş Servis Kayıtları -->
+                                            <div id="swPanelKayitlar" class="hidden space-y-2.5 min-w-[300px]">
+                                                <span class="block text-xs font-bold text-slate-900">Geçmiş Servis Kayıtları</span>
+                                                <div class="grid grid-cols-2 gap-1.5 text-[10px]">
+                                                    <div class="bg-white px-2 py-1 rounded border border-slate-200 text-slate-400">Plaka ile Ara...</div>
+                                                    <div class="bg-white px-2 py-1 rounded border border-slate-200 text-slate-400">Tarih ile Ara...</div>
+                                                </div>
+                                                <div class="rounded overflow-hidden border border-slate-200 text-[10px]">
+                                                    <div class="bg-[#0F172A] text-white grid grid-cols-5 px-2 py-1 font-semibold">
+                                                        <span>ID</span>
+                                                        <span>Plaka</span>
+                                                        <span>Müşteri</span>
+                                                        <span>Giriş</span>
+                                                        <span>Çıkış</span>
+                                                    </div>
+                                                    <div class="bg-white grid grid-cols-5 px-2 py-1.5 text-slate-700 font-medium">
+                                                        <span>1</span>
+                                                        <span class="uppercase font-semibold">34 DPB 718</span>
+                                                        <span>Osman Efe</span>
+                                                        <span>06.11.2026</span>
+                                                        <span>07.11.2026</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <!-- Sekme 3: Finansal Raporlar ve Özet -->
+                                            <div id="swPanelRaporlar" class="hidden space-y-2.5 min-w-[300px]">
+                                                <span class="block text-xs font-bold text-slate-900">Finansal Raporlar ve Özet</span>
+                                                <div class="grid grid-cols-2 gap-2.5 pt-1">
+                                                    <div class="bg-[#1D4ED8] text-white rounded-xl p-3 text-center shadow">
+                                                        <span class="block text-[10px] opacity-90">Toplam Ciro</span>
+                                                        <span class="block font-display font-bold text-sm mt-1">Anlık Ciro Takibi</span>
+                                                    </div>
+                                                    <div class="bg-[#0B1120] text-white rounded-xl p-3 text-center shadow">
+                                                        <span class="block text-[10px] opacity-90">Toplam Servis Kaydı</span>
+                                                        <span class="block font-display font-bold text-sm mt-1">Kayıt İstatistiği</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- FİYATLANDIRMA VE PAKETLER BÖLÜMÜ -->
+        <section id="fiyatlar" class="relative py-20 lg:py-28 bg-[#060A12] border-b border-white/[0.06] overflow-hidden">
+            <div class="absolute inset-0 pointer-events-none">
+                <div class="absolute top-24 left-1/4 w-[500px] h-[500px] bg-fulin-blue/10 blur-[150px] rounded-full"></div>
+                <div class="absolute bottom-10 right-1/4 w-[420px] h-[420px] bg-cyan-500/10 blur-[140px] rounded-full"></div>
+            </div>
+
+            <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+                <!-- Bölüm Üst Başlığı -->
+                <div class="text-center max-w-3xl mx-auto mb-14">
+                    <div class="inline-flex items-center gap-2.5 mb-3">
+                        <span class="w-4 h-1 rounded-full bg-fulin-blueGlow shadow-neon-sm"></span>
+                        <span class="text-xs font-bold tracking-[0.2em] text-fulin-blueGlow uppercase">FULİN YAZILIM • FİYAT LİSTESİ</span>
+                        <span class="w-4 h-1 rounded-full bg-fulin-blueGlow shadow-neon-sm"></span>
+                    </div>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white tracking-tight">
+                        Web Tasarım ve Yazılım <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#2997FF] to-[#38BDF8]">Paketlerimiz</span>
+                    </h2>
+                    <p class="text-slate-400 text-sm sm:text-base mt-4 leading-relaxed">
+                        İşletmenizin ölçeğine ve hedeflerine uygun şeffaf web paketleri, özel kayıt & takip yazılımları, isteğe bağlı bakım planları ve modüler ek hizmetler.
+                    </p>
+                </div>
+
+                <!-- 01. WEB SİTESİ PAKETLERİ -->
+                <div class="mb-20">
+                    <div class="flex items-center justify-between flex-wrap gap-3 mb-8">
+                        <div class="flex items-center gap-3">
+                            <span class="w-8 h-8 rounded-lg bg-fulin-blue/20 border border-fulin-blue/40 text-fulin-blueGlow font-display font-bold text-sm flex items-center justify-center">01</span>
+                            <h3 class="font-display font-bold text-xl sm:text-2xl text-white">Web Sitesi Paketleri</h3>
+                        </div>
+                        <span class="text-xs text-slate-400 bg-white/[0.04] border border-white/10 px-3.5 py-1.5 rounded-full">Tek Seferlik Paket Fiyatları</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 items-stretch">
+
+                        <!-- Paket 1: Fulin Start -->
+                        <div class="glass-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between border border-white/10">
+                            <div>
+                                <div class="flex items-center justify-between gap-2 mb-3">
+                                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Başlangıç</span>
+                                    <span class="w-2 h-2 rounded-full bg-slate-500"></span>
+                                </div>
+                                <h4 class="font-display font-extrabold text-2xl text-white">Fulin Start</h4>
+                                <div class="mt-4 pb-6 border-b border-white/10">
+                                    <span class="font-display font-extrabold text-3xl sm:text-4xl text-white">14.900</span>
+                                    <span class="text-base font-semibold text-fulin-blueGlow ml-1">TL</span>
+                                </div>
+
+                                <ul class="mt-6 space-y-3 text-sm text-slate-300">
+                                    <li class="flex items-start gap-2.5">
+                                        <svg class="w-4 h-4 text-fulin-blueGlow shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 13l4 4L19 7"/></svg>
+                                        <span>Kompakt tanıtım sitesi</span>
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <svg class="w-4 h-4 text-fulin-blueGlow shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 13l4 4L19 7"/></svg>
+                                        <span>Mobil uyumlu tasarım</span>
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <svg class="w-4 h-4 text-fulin-blueGlow shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 13l4 4L19 7"/></svg>
+                                        <span>Hizmet ve iletişim alanları</span>
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <svg class="w-4 h-4 text-fulin-blueGlow shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 13l4 4L19 7"/></svg>
+                                        <span>WhatsApp bağlantısı</span>
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <svg class="w-4 h-4 text-fulin-blueGlow shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 13l4 4L19 7"/></svg>
+                                        <span>Temel SEO kurulumu</span>
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <svg class="w-4 h-4 text-fulin-blueGlow shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 13l4 4L19 7"/></svg>
+                                        <span>2 revizyon turu</span>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <button type="button" onclick="selectPackageForQuote('Fulin Start (14.900 TL)')" class="mt-8 w-full py-3 px-5 rounded-full border border-white/15 hover:border-fulin-blueGlow hover:bg-fulin-blue text-white font-semibold text-sm transition-all duration-300">
+                                Paketi Seç
+                            </button>
+                        </div>
+
+                        <!-- Paket 2: Fulin Business -->
+                        <div class="glass-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between border-2 border-fulin-blueGlow shadow-[0_0_35px_rgba(22,119,255,0.28)] relative">
+                            <div class="absolute -top-3.5 right-6 bg-gradient-to-r from-fulin-blue to-[#38BDF8] text-white text-[11px] font-bold uppercase tracking-wider px-3.5 py-1 rounded-full shadow-neon-sm">
+                                En Çok Tercih Edilen
+                            </div>
+                            <div>
+                                <div class="flex items-center justify-between gap-2 mb-3">
+                                    <span class="text-xs font-semibold uppercase tracking-wider text-fulin-blueGlow">Kurumsal</span>
+                                    <span class="w-2 h-2 rounded-full bg-fulin-blueGlow animate-pulse"></span>
+                                </div>
+                                <h4 class="font-display font-extrabold text-2xl text-white">Fulin Business</h4>
+                                <div class="mt-4 pb-6 border-b border-white/10">
+                                    <span class="font-display font-extrabold text-3xl sm:text-4xl text-white">27.900</span>
+                                    <span class="text-base font-semibold text-fulin-blueGlow ml-1">TL</span>
+                                </div>
+
+                                <ul class="mt-6 space-y-3 text-sm text-slate-200">
+                                    <li class="flex items-start gap-2.5">
+                                        <svg class="w-4 h-4 text-fulin-blueGlow shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 13l4 4L19 7"/></svg>
+                                        <span>5–8 sayfalı kurumsal web sitesi</span>
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <svg class="w-4 h-4 text-fulin-blueGlow shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 13l4 4L19 7"/></svg>
+                                        <span>İşletmeye özel tasarım</span>
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <svg class="w-4 h-4 text-fulin-blueGlow shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 13l4 4L19 7"/></svg>
+                                        <span>Hizmet ve ürün sayfaları</span>
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <svg class="w-4 h-4 text-fulin-blueGlow shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 13l4 4L19 7"/></svg>
+                                        <span>Fotoğraf galerisi</span>
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <svg class="w-4 h-4 text-fulin-blueGlow shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 13l4 4L19 7"/></svg>
+                                        <span>WhatsApp ve teklif formu</span>
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <svg class="w-4 h-4 text-fulin-blueGlow shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 13l4 4L19 7"/></svg>
+                                        <span>Temel teknik SEO</span>
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <svg class="w-4 h-4 text-fulin-blueGlow shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 13l4 4L19 7"/></svg>
+                                        <span>Google Analytics ve Search Console kurulumu</span>
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <svg class="w-4 h-4 text-fulin-blueGlow shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 13l4 4L19 7"/></svg>
+                                        <span>3 revizyon turu</span>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <button type="button" onclick="selectPackageForQuote('Fulin Business (27.900 TL)')" class="mt-8 w-full py-3.5 px-5 rounded-full bg-gradient-to-r from-fulin-blue to-[#2589FF] hover:opacity-95 text-white font-semibold text-sm shadow-neon transition-all duration-300">
+                                Paketi Seç →
+                            </button>
+                        </div>
+
+                        <!-- Paket 3: Fulin Professional -->
+                        <div class="glass-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between border border-white/10">
+                            <div>
+                                <div class="flex items-center justify-between gap-2 mb-3">
+                                    <span class="text-xs font-semibold uppercase tracking-wider text-cyan-400">Profesyonel</span>
+                                    <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+                                </div>
+                                <h4 class="font-display font-extrabold text-2xl text-white">Fulin Professional</h4>
+                                <div class="mt-4 pb-6 border-b border-white/10">
+                                    <span class="font-display font-extrabold text-3xl sm:text-4xl text-white">44.900</span>
+                                    <span class="text-base font-semibold text-fulin-blueGlow ml-1">TL</span>
+                                </div>
+
+                                <ul class="mt-6 space-y-3 text-sm text-slate-300">
+                                    <li class="flex items-start gap-2.5">
+                                        <svg class="w-4 h-4 text-fulin-blueGlow shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 13l4 4L19 7"/></svg>
+                                        <span>8–15 sayfalı özel tasarım</span>
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <svg class="w-4 h-4 text-fulin-blueGlow shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 13l4 4L19 7"/></svg>
+                                        <span>Gelişmiş animasyonlar</span>
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <svg class="w-4 h-4 text-fulin-blueGlow shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 13l4 4L19 7"/></svg>
+                                        <span>Çok dilli altyapı</span>
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <svg class="w-4 h-4 text-fulin-blueGlow shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 13l4 4L19 7"/></svg>
+                                        <span>Gelişmiş formlar</span>
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <svg class="w-4 h-4 text-fulin-blueGlow shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 13l4 4L19 7"/></svg>
+                                        <span>SEO ve performans optimizasyonu</span>
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <svg class="w-4 h-4 text-fulin-blueGlow shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 13l4 4L19 7"/></svg>
+                                        <span>Analytics ve Search Console</span>
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <svg class="w-4 h-4 text-fulin-blueGlow shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 13l4 4L19 7"/></svg>
+                                        <span>3 revizyon turu</span>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <button type="button" onclick="selectPackageForQuote('Fulin Professional (44.900 TL)')" class="mt-8 w-full py-3 px-5 rounded-full border border-white/15 hover:border-fulin-blueGlow hover:bg-fulin-blue text-white font-semibold text-sm transition-all duration-300">
+                                Paketi Seç
+                            </button>
+                        </div>
+
+                        <!-- Paket 4: Fulin Custom -->
+                        <div class="glass-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between border border-fulin-blue/30 bg-gradient-to-b from-[#0E1930]/90 to-[#080E1B]/95">
+                            <div>
+                                <div class="flex items-center justify-between gap-2 mb-3">
+                                    <span class="text-xs font-semibold uppercase tracking-wider text-fulin-blueGlow">Özel Yazılım</span>
+                                    <span class="w-2 h-2 rounded-full bg-fulin-blueGlow"></span>
+                                </div>
+                                <h4 class="font-display font-extrabold text-2xl text-white">Fulin Custom</h4>
+                                <div class="mt-4 pb-6 border-b border-white/10">
+                                    <span class="font-display font-extrabold text-3xl sm:text-4xl text-white">75.000</span>
+                                    <span class="text-base font-semibold text-fulin-blueGlow ml-1">TL</span>
+                                    <span class="block text-xs font-medium text-cyan-300 mt-1">'den başlayan fiyatlarla</span>
+                                </div>
+
+                                <ul class="mt-6 space-y-3 text-sm text-slate-300">
+                                    <li class="flex items-start gap-2.5">
+                                        <svg class="w-4 h-4 text-fulin-blueGlow shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 13l4 4L19 7"/></svg>
+                                        <span>Özel web uygulamaları</span>
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <svg class="w-4 h-4 text-fulin-blueGlow shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 13l4 4L19 7"/></svg>
+                                        <span>Yönetim panelleri</span>
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <svg class="w-4 h-4 text-fulin-blueGlow shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 13l4 4L19 7"/></svg>
+                                        <span>Müşteri ve stok takip sistemleri</span>
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <svg class="w-4 h-4 text-fulin-blueGlow shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 13l4 4L19 7"/></svg>
+                                        <span>API entegrasyonları</span>
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <svg class="w-4 h-4 text-fulin-blueGlow shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 13l4 4L19 7"/></svg>
+                                        <span>İşletmeye özel iş akışları</span>
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <svg class="w-4 h-4 text-fulin-blueGlow shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 13l4 4L19 7"/></svg>
+                                        <span>Proje kapsamına göre teknik analiz ve teklif</span>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <button type="button" onclick="selectPackageForQuote('Fulin Custom (75.000 TL ve üzeri)')" class="mt-8 w-full py-3 px-5 rounded-full border border-fulin-blueGlow/60 bg-fulin-blue/15 hover:bg-fulin-blue text-white font-semibold text-sm transition-all duration-300">
+                                Teknik Analiz Talep Et
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- 02. ÖZEL KAYIT VE TAKİP YAZILIMI PAKETLERİ -->
+                <div id="fiyatlar-kayit-sistemi" class="mb-20 scroll-mt-24">
+                    <div class="flex items-center justify-between flex-wrap gap-3 mb-8">
+                        <div class="flex items-center gap-3">
+                            <span class="w-8 h-8 rounded-lg bg-fulin-blue/20 border border-fulin-blue/40 text-fulin-blueGlow font-display font-bold text-sm flex items-center justify-center">02</span>
+                            <div>
+                                <h3 class="font-display font-bold text-xl sm:text-2xl text-white">Özel Kayıt ve Takip Yazılımı Paketleri</h3>
+                                <p class="text-xs sm:text-sm text-slate-400">Oto servis, teknik servis, atölye ve işletmelere özel masaüstü / web kayıt sistemleri (Fulin Garage mimarisi)</p>
+                            </div>
+                        </div>
+                        <span class="text-xs font-medium text-cyan-300 bg-cyan-500/10 border border-cyan-400/30 px-3.5 py-1.5 rounded-full">Tek Seferlik Lisans • Aylık Zorunlu Ücret Yok</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+
+                        <!-- Kayıt Yazılımı 1: Fulin Record Standart -->
+                        <div class="glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between border border-fulin-blue/40 bg-gradient-to-br from-[#0D172B]/95 to-[#070C17]/95">
+                            <div>
+                                <div class="flex items-center justify-between gap-2 mb-3">
+                                    <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-fulin-blue/20 text-fulin-blueGlow border border-fulin-blue/30">Tek Şube / Masaüstü & Yerel Ağ</span>
+                                    <span class="text-xs text-slate-400">Fulin Garage Standart</span>
+                                </div>
+                                <h4 class="font-display font-extrabold text-2xl text-white">Fulin Record — Standart Kayıt Sistemi</h4>
+                                <div class="mt-4 pb-6 border-b border-white/10 flex flex-wrap items-baseline gap-2">
+                                    <span class="font-display font-extrabold text-3xl sm:text-4xl text-white">24.900</span>
+                                    <span class="text-base font-semibold text-fulin-blueGlow">TL</span>
+                                    <span class="text-xs text-cyan-300 font-medium">'den başlayan fiyatlarla</span>
+                                </div>
+
+                                <p class="text-xs sm:text-sm text-slate-400 mt-4 leading-relaxed">
+                                    Altıntaş Servis için geliştirilen <strong class="text-slate-200">Fulin Garage</strong> altyapısında; işletmenizin logosu, sektör alanları ve işlem kalemleriyle özelleştirilmiş hızlı kayıt yazılımı.
+                                </p>
+
+                                <ul class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm text-slate-200">
+                                    <li class="flex items-start gap-2.5">
+                                        <svg class="w-4 h-4 text-fulin-blueGlow shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 13l4 4L19 7"/></svg>
+                                        <span>Müşteri, plaka / cihaz & kimlik kayıt kartları</span>
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <svg class="w-4 h-4 text-fulin-blueGlow shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 13l4 4L19 7"/></svg>
+                                        <span>Parça, hizmet ve işçilik otomatik toplam hesabı</span>
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <svg class="w-4 h-4 text-fulin-blueGlow shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 13l4 4L19 7"/></svg>
+                                        <span>Plaka, isim ve tarihe göre anlık geçmiş arama</span>
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <svg class="w-4 h-4 text-fulin-blueGlow shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 13l4 4L19 7"/></svg>
+                                        <span>Toplam ciro ve işlem adedi özet ekranı</span>
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <svg class="w-4 h-4 text-fulin-blueGlow shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 13l4 4L19 7"/></svg>
+                                        <span>İşletmenize özel alan ve marka uyarlaması</span>
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <svg class="w-4 h-4 text-fulin-blueGlow shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 13l4 4L19 7"/></svg>
+                                        <span>Kurulum, veri yedekleme ve personel eğitimi</span>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div class="mt-8 flex flex-col sm:flex-row gap-3">
+                                <button type="button" onclick="selectPackageForQuote('Fulin Record — Standart Kayıt Sistemi (24.900 TL başlangıç)')" class="flex-1 py-3 px-5 rounded-full bg-gradient-to-r from-fulin-blue to-[#2589FF] hover:opacity-95 text-white font-semibold text-sm shadow-neon transition-all">
+                                    Bu Sistem İçin Teklif Al →
+                                </button>
+                                <button type="button" onclick="openSoftwareShowcase()" class="py-3 px-5 rounded-full border border-white/15 hover:border-fulin-blueGlow text-slate-200 hover:text-white font-medium text-xs sm:text-sm transition-all">
+                                    Örnek Ekranlar
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Kayıt Yazılımı 2: Fulin Record Pro & Bulut -->
+                        <div class="glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between border border-white/10">
+                            <div>
+                                <div class="flex items-center justify-between gap-2 mb-3">
+                                    <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-cyan-500/15 text-cyan-300 border border-cyan-400/30">Çoklu Kullanıcı / Web & Bulut Senkron</span>
+                                    <span class="text-xs text-slate-400">Gelişmiş Yönetim</span>
+                                </div>
+                                <h4 class="font-display font-extrabold text-2xl text-white">Fulin Record Pro — Bulut & Stok Takip</h4>
+                                <div class="mt-4 pb-6 border-b border-white/10 flex flex-wrap items-baseline gap-2">
+                                    <span class="font-display font-extrabold text-3xl sm:text-4xl text-white">44.900</span>
+                                    <span class="text-base font-semibold text-fulin-blueGlow">TL</span>
+                                    <span class="text-xs text-cyan-300 font-medium">'den başlayan fiyatlarla</span>
+                                </div>
+
+                                <p class="text-xs sm:text-sm text-slate-400 mt-4 leading-relaxed">
+                                    Birden fazla personel veya şubenin aynı anda telefon, tablet ve bilgisayardan erişebildiği; stok, cari hesap ve PDF servis formu çıktısı üreten kapsamlı takip sistemi.
+                                </p>
+
+                                <ul class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm text-slate-300">
+                                    <li class="flex items-start gap-2.5">
+                                        <svg class="w-4 h-4 text-fulin-blueGlow shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 13l4 4L19 7"/></svg>
+                                        <span>Standart Kayıt Sistemi'nin tüm özellikleri</span>
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <svg class="w-4 h-4 text-fulin-blueGlow shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 13l4 4L19 7"/></svg>
+                                        <span>Web & mobil tarayıcıdan her yerden erişim</span>
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <svg class="w-4 h-4 text-fulin-blueGlow shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 13l4 4L19 7"/></svg>
+                                        <span>Yedek parça & ürün stok düşüm takibi</span>
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <svg class="w-4 h-4 text-fulin-blueGlow shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 13l4 4L19 7"/></svg>
+                                        <span>Logolu PDF servis fişi & teklif yazdırma</span>
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <svg class="w-4 h-4 text-fulin-blueGlow shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 13l4 4L19 7"/></svg>
+                                        <span>Personel yetkilendirme ve şube bazlı rapor</span>
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <svg class="w-4 h-4 text-fulin-blueGlow shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 13l4 4L19 7"/></svg>
+                                        <span>WhatsApp üzerinden otomatik bilgilendirme</span>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div class="mt-8">
+                                <button type="button" onclick="selectPackageForQuote('Fulin Record Pro — Bulut & Stok Takip (44.900 TL başlangıç)')" class="w-full py-3 px-5 rounded-full border border-white/15 hover:border-fulin-blueGlow hover:bg-fulin-blue text-white font-semibold text-sm transition-all duration-300">
+                                    Kapsam ve Teklif İste
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- 03. TEKNİK BAKIM PAKETLERİ -->
+                <div class="mb-20">
+                    <div class="flex items-center justify-between flex-wrap gap-3 mb-8">
+                        <div class="flex items-center gap-3">
+                            <span class="w-8 h-8 rounded-lg bg-fulin-blue/20 border border-fulin-blue/40 text-fulin-blueGlow font-display font-bold text-sm flex items-center justify-center">03</span>
+                            <div>
+                                <h3 class="font-display font-bold text-xl sm:text-2xl text-white">Teknik Bakım Paketleri</h3>
+                                <p class="text-xs sm:text-sm text-slate-400">Bakım hizmeti tamamen isteğe bağlıdır.</p>
+                            </div>
+                        </div>
+                        <span class="text-xs font-medium text-fulin-blueGlow bg-fulin-blue/10 border border-fulin-blue/30 px-3.5 py-1.5 rounded-full">Aylık Abonelik • İsteğe Bağlı</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+                        <!-- Fulin Care Basic -->
+                        <div class="glass-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between border border-white/10">
+                            <div>
+                                <div class="flex items-center justify-between mb-2">
+                                    <h4 class="font-display font-bold text-xl text-white">Fulin Care Basic</h4>
+                                    <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-white/5 text-slate-300">Basic</span>
+                                </div>
+                                <div class="mt-3 pb-5 border-b border-white/10 flex items-baseline gap-1.5">
+                                    <span class="font-display font-extrabold text-3xl text-white">1.490 TL</span>
+                                    <span class="text-xs text-slate-400">/ aylık</span>
+                                </div>
+                                <ul class="mt-5 space-y-2.5 text-sm text-slate-300">
+                                    <li class="flex items-start gap-2.5">
+                                        <svg class="w-4 h-4 text-fulin-blueGlow shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                                        <span>Temel teknik kontroller</span>
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <svg class="w-4 h-4 text-fulin-blueGlow shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                                        <span>Güncelleme ve güvenlik kontrolleri</span>
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <svg class="w-4 h-4 text-fulin-blueGlow shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                                        <span>Yedekleme kontrolü</span>
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <svg class="w-4 h-4 text-fulin-blueGlow shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                                        <span>Ayda 1 saate kadar küçük düzenleme</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            <button type="button" onclick="selectPackageForQuote('Fulin Care Basic (1.490 TL / Aylık)')" class="mt-6 w-full py-2.5 px-4 rounded-full border border-white/15 hover:border-fulin-blueGlow hover:bg-fulin-blue/20 text-white font-medium text-xs sm:text-sm transition-all">
+                                Bakım Planı Seç
+                            </button>
+                        </div>
+
+                        <!-- Fulin Care Standard -->
+                        <div class="glass-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between border border-fulin-blue/40">
+                            <div>
+                                <div class="flex items-center justify-between mb-2">
+                                    <h4 class="font-display font-bold text-xl text-white">Fulin Care Standard</h4>
+                                    <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-fulin-blue/20 text-fulin-blueGlow">Standard</span>
+                                </div>
+                                <div class="mt-3 pb-5 border-b border-white/10 flex items-baseline gap-1.5">
+                                    <span class="font-display font-extrabold text-3xl text-white">2.990 TL</span>
+                                    <span class="text-xs text-slate-400">/ aylık</span>
+                                </div>
+                                <ul class="mt-5 space-y-2.5 text-sm text-slate-300">
+                                    <li class="flex items-start gap-2.5">
+                                        <svg class="w-4 h-4 text-fulin-blueGlow shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                                        <span>Basic hizmetleri</span>
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <svg class="w-4 h-4 text-fulin-blueGlow shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                                        <span>Performans kontrolü</span>
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <svg class="w-4 h-4 text-fulin-blueGlow shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                                        <span>İçerik ve görsel güncellemeleri</span>
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <svg class="w-4 h-4 text-fulin-blueGlow shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                                        <span>Ayda 3 saate kadar çalışma</span>
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <svg class="w-4 h-4 text-fulin-blueGlow shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                                        <span>Öncelikli destek</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            <button type="button" onclick="selectPackageForQuote('Fulin Care Standard (2.990 TL / Aylık)')" class="mt-6 w-full py-2.5 px-4 rounded-full bg-fulin-blue/25 border border-fulin-blueGlow/50 hover:bg-fulin-blue text-white font-medium text-xs sm:text-sm transition-all">
+                                Bakım Planı Seç
+                            </button>
+                        </div>
+
+                        <!-- Fulin Care Professional -->
+                        <div class="glass-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between border border-white/10">
+                            <div>
+                                <div class="flex items-center justify-between mb-2">
+                                    <h4 class="font-display font-bold text-xl text-white">Fulin Care Professional</h4>
+                                    <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-cyan-500/15 text-cyan-300">Pro</span>
+                                </div>
+                                <div class="mt-3 pb-5 border-b border-white/10 flex items-baseline gap-1.5">
+                                    <span class="font-display font-extrabold text-3xl text-white">5.490 TL</span>
+                                    <span class="text-xs text-slate-400">/ aylık</span>
+                                </div>
+                                <ul class="mt-5 space-y-2.5 text-sm text-slate-300">
+                                    <li class="flex items-start gap-2.5">
+                                        <svg class="w-4 h-4 text-fulin-blueGlow shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                                        <span>Standard hizmetleri</span>
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <svg class="w-4 h-4 text-fulin-blueGlow shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                                        <span>Gelişmiş izleme ve kontroller</span>
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <svg class="w-4 h-4 text-fulin-blueGlow shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                                        <span>Ayda 6 saate kadar küçük geliştirme</span>
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <svg class="w-4 h-4 text-fulin-blueGlow shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                                        <span>Öncelikli destek</span>
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <svg class="w-4 h-4 text-fulin-blueGlow shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                                        <span>Aylık bakım özeti</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            <button type="button" onclick="selectPackageForQuote('Fulin Care Professional (5.490 TL / Aylık)')" class="mt-6 w-full py-2.5 px-4 rounded-full border border-white/15 hover:border-fulin-blueGlow hover:bg-fulin-blue/20 text-white font-medium text-xs sm:text-sm transition-all">
+                                Bakım Planı Seç
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- 04. EK HİZMETLER VE 05. TİCARİ KOŞULLAR -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+                    <!-- Sol Kolon: 04. Ek Hizmetler -->
+                    <div class="lg:col-span-6 glass-card rounded-3xl p-6 sm:p-8 border border-white/10">
+                        <div class="flex items-center gap-3 mb-6">
+                            <span class="w-8 h-8 rounded-lg bg-fulin-blue/20 border border-fulin-blue/40 text-fulin-blueGlow font-display font-bold text-sm flex items-center justify-center">04</span>
+                            <div>
+                                <h3 class="font-display font-bold text-xl text-white">Ek Hizmetler</h3>
+                                <p class="text-xs text-slate-400">Projenize entegre edilebilen modüler çözümler</p>
+                            </div>
+                        </div>
+
+                        <div class="divide-y divide-white/[0.07]">
+                            <div class="py-3.5 flex items-center justify-between gap-4">
+                                <span class="text-sm font-medium text-slate-200">Online servis talep formu</span>
+                                <span class="font-display font-bold text-sm sm:text-base text-fulin-blueGlow shrink-0">4.000 TL <span class="text-[11px] font-normal text-slate-400">başlangıç</span></span>
+                            </div>
+                            <div class="py-3.5 flex items-center justify-between gap-4">
+                                <span class="text-sm font-medium text-slate-200">Şube tanıtım modülü</span>
+                                <span class="font-display font-bold text-sm sm:text-base text-fulin-blueGlow shrink-0">3.000 TL <span class="text-[11px] font-normal text-slate-400">başlangıç</span></span>
+                            </div>
+                            <div class="py-3.5 flex items-center justify-between gap-4">
+                                <span class="text-sm font-medium text-slate-200">Gelişmiş fotoğraf galerisi</span>
+                                <span class="font-display font-bold text-sm sm:text-base text-fulin-blueGlow shrink-0">2.500 TL <span class="text-[11px] font-normal text-slate-400">başlangıç</span></span>
+                            </div>
+                            <div class="py-3.5 flex items-center justify-between gap-4">
+                                <span class="text-sm font-medium text-slate-200">Çoklu dil</span>
+                                <span class="font-display font-bold text-sm sm:text-base text-fulin-blueGlow shrink-0">5.000 TL <span class="text-[11px] font-normal text-slate-400">başlangıç</span></span>
+                            </div>
+                            <div class="py-3.5 flex items-center justify-between gap-4">
+                                <span class="text-sm font-medium text-slate-200">Özel randevu sistemi</span>
+                                <span class="font-display font-bold text-sm sm:text-base text-fulin-blueGlow shrink-0">8.000 TL <span class="text-[11px] font-normal text-slate-400">başlangıç</span></span>
+                            </div>
+                            <div class="pt-3.5 flex items-center justify-between gap-4">
+                                <span class="text-sm font-medium text-slate-200">Müşteri takip paneli</span>
+                                <span class="font-display font-bold text-sm sm:text-base text-fulin-blueGlow shrink-0">20.000 TL <span class="text-[11px] font-normal text-slate-400">başlangıç</span></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sağ Kolon: 05. Ticari Koşullar -->
+                    <div class="lg:col-span-6 glass-card rounded-3xl p-6 sm:p-8 border border-white/10">
+                        <div class="flex items-center gap-3 mb-6">
+                            <span class="w-8 h-8 rounded-lg bg-fulin-blue/20 border border-fulin-blue/40 text-fulin-blueGlow font-display font-bold text-sm flex items-center justify-center">05</span>
+                            <div>
+                                <h3 class="font-display font-bold text-xl text-white">Ticari Koşullar</h3>
+                                <p class="text-xs text-slate-400">Standart çalışma ve sözleşme esaslarımız</p>
+                            </div>
+                        </div>
+
+                        <ul class="space-y-3 text-xs sm:text-sm text-slate-300">
+                            <li class="flex items-start gap-2.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-fulin-blueGlow mt-2 shrink-0"></span>
+                                <span><strong class="text-white">Ödeme:</strong> %50 proje başlangıcında, %50 teslim öncesinde.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-fulin-blueGlow mt-2 shrink-0"></span>
+                                <span><strong class="text-white">Özel yazılım & kayıt sistemleri:</strong> Aşamalı ödeme planı uygulanabilir.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-fulin-blueGlow mt-2 shrink-0"></span>
+                                <span><strong class="text-white">Teklif geçerliliği:</strong> 15 gün.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-fulin-blueGlow mt-2 shrink-0"></span>
+                                <span><strong class="text-white">Revizyonlar:</strong> İlgili pakette belirtilen sayıyla sınırlıdır.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-fulin-blueGlow mt-2 shrink-0"></span>
+                                <span><strong class="text-white">Ek talepler:</strong> Ayrı fiyatlandırılır.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-fulin-blueGlow mt-2 shrink-0"></span>
+                                <span><strong class="text-white">Teknik bakım:</strong> İsteğe bağlıdır.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-fulin-blueGlow mt-2 shrink-0"></span>
+                                <span><strong class="text-white">Domain, hosting ve ücretli lisanslar:</strong> Fiyata dahil değildir.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-fulin-blueGlow mt-2 shrink-0"></span>
+                                <span><strong class="text-white">Teslim sonrası:</strong> Kapsam dahilindeki teknik hatalar için 30 günlük düzeltme desteği sunulur.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- PROJE TEKLİF & DOĞRUDAN İLETİŞİM BÖLÜMÜ (CTA) -->
+        <section id="teklif-al" class="relative py-16 lg:py-24 bg-[#060A12] overflow-hidden">
+            <div class="absolute inset-0 pointer-events-none">
+                <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[620px] h-[320px] bg-fulin-blue/15 blur-[130px] rounded-full"></div>
+            </div>
+
+            <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="glass-card rounded-3xl p-6 sm:p-12 lg:p-14 border border-fulin-blue/30 shadow-[0_20px_60px_-15px_rgba(22,119,255,0.22)] relative overflow-hidden">
+
+                    <div class="absolute -top-24 -right-24 w-72 h-72 bg-gradient-to-br from-fulin-blueGlow/25 to-transparent rounded-full blur-2xl pointer-events-none"></div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+                        <!-- Sol Kolon -->
+                        <div class="lg:col-span-7 space-y-6">
+                            <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-fulin-blue/15 border border-fulin-blue/30">
+                                <span class="w-2 h-2 rounded-full bg-fulin-blueGlow animate-pulse"></span>
+                                <span class="text-xs font-semibold tracking-wider text-fulin-blueGlow uppercase">Şeffaf Fiyatlandırma & Özel Çözüm</span>
+                            </div>
+
+                            <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-[42px] text-white leading-tight">
+                                Aklınızda bir <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#2997FF] to-[#38BDF8]">proje mi var?</span>
+                            </h2>
+
+                            <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-xl">
+                                İşletmenizin ihtiyaçlarını birlikte değerlendirelim. Size en uygun dijital çözümü hazırlayalım.
+                            </p>
+
+                            <div class="pt-2 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3.5 sm:gap-4">
+                                <button type="button" onclick="openModal('teklif')" class="inline-flex items-center justify-center gap-3 bg-gradient-to-r from-fulin-blue to-[#2589FF] hover:from-[#2589FF] hover:to-fulin-blue text-white font-semibold text-sm sm:text-base px-7 py-4 rounded-full shadow-neon transition-all duration-300 active:scale-95">
+                                    <span>Projeniz için teklif alın</span>
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                                    </svg>
+                                </button>
+
+                                <a href="https://wa.me/905511947840?text=Merhaba%20Fulin%20Yaz%C4%B1l%C4%B1m%2C%20projem%20i%C3%A7in%20teklif%20almak%20istiyorum." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2.5 bg-[#25D366]/15 hover:bg-[#25D366] text-[#4ade80] hover:text-white border border-[#25D366]/40 font-semibold text-sm sm:text-base px-6 py-4 rounded-full transition-all duration-300">
+                                    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                                        <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.02c-.24.68-1.4 1.3-1.92 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.19-4.94-4.38-.15-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.59-.36.79-.36.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.83 2.03.9 2.18.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.71.81 2.01.95.29.15.49.22.56.34.07.12.07.71-.17 1.39z"/>
+                                    </svg>
+                                    <span>WhatsApp'tan Yaz</span>
+                                </a>
+
+                                <a href="tel:+905511947840" class="inline-flex items-center justify-center gap-2.5 bg-white/[0.04] hover:bg-white/[0.08] text-slate-200 border border-white/15 hover:border-fulin-blueGlow/40 font-medium text-sm sm:text-base px-6 py-4 rounded-full transition-all duration-300">
+                                    <svg class="w-4 h-4 text-fulin-blueGlow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                                    </svg>
+                                    <span>Hemen Arayın</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Sağ Kolon: Doğrudan İletişim Kartları -->
+                        <div class="lg:col-span-5 space-y-3.5">
+
+                            <!-- Telefon Kartı -->
+                            <div class="group flex items-center justify-between gap-4 p-4 rounded-2xl bg-[#070C17]/90 border border-white/10 hover:border-fulin-blueGlow/50 transition-all">
+                                <a href="tel:+905511947840" class="flex items-center gap-4 min-w-0">
+                                    <div class="w-11 h-11 rounded-xl bg-fulin-blue/15 border border-fulin-blue/30 flex items-center justify-center text-fulin-blueGlow shrink-0 group-hover:bg-fulin-blue group-hover:text-white transition-colors">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                                        </svg>
+                                    </div>
+                                    <div class="truncate">
+                                        <span class="block text-[11px] font-medium text-slate-400 uppercase tracking-wider">Telefon & WhatsApp</span>
+                                        <span class="block font-display font-bold text-base sm:text-lg text-white group-hover:text-fulin-blueGlow transition-colors">0551 194 78 40</span>
+                                    </div>
+                                </a>
+                                <button type="button" onclick="copyContactInfo('0551 194 78 40', 'Telefon Numarası')" aria-label="Telefonu Kopyala" class="p-2.5 rounded-xl bg-white/5 hover:bg-fulin-blue/20 text-slate-400 hover:text-fulin-blueGlow transition-colors shrink-0" title="Kopyala">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                                </button>
+                            </div>
+
+                            <!-- E-posta Kartı -->
+                            <div class="group flex items-center justify-between gap-4 p-4 rounded-2xl bg-[#070C17]/90 border border-white/10 hover:border-fulin-blueGlow/50 transition-all">
+                                <a href="mailto:fulinyazilim@outlook.com" class="flex items-center gap-4 min-w-0">
+                                    <div class="w-11 h-11 rounded-xl bg-fulin-blue/15 border border-fulin-blue/30 flex items-center justify-center text-fulin-blueGlow shrink-0 group-hover:bg-fulin-blue group-hover:text-white transition-colors">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                                        </svg>
+                                    </div>
+                                    <div class="truncate">
+                                        <span class="block text-[11px] font-medium text-slate-400 uppercase tracking-wider">E-posta</span>
+                                        <span class="block font-display font-bold text-sm sm:text-base text-white group-hover:text-fulin-blueGlow transition-colors truncate">fulinyazilim@outlook.com</span>
+                                    </div>
+                                </a>
+                                <button type="button" onclick="copyContactInfo('fulinyazilim@outlook.com', 'E-posta Adresi')" aria-label="E-postayı Kopyala" class="p-2.5 rounded-xl bg-white/5 hover:bg-fulin-blue/20 text-slate-400 hover:text-fulin-blueGlow transition-colors shrink-0" title="Kopyala">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                                </button>
+                            </div>
+
+                            <!-- Web Sitesi Kartı -->
+                            <div class="group flex items-center justify-between gap-4 p-4 rounded-2xl bg-[#070C17]/90 border border-white/10 hover:border-fulin-blueGlow/50 transition-all">
+                                <a href="https://fulinyazilim.com.tr" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 min-w-0">
+                                    <div class="w-11 h-11 rounded-xl bg-fulin-blue/15 border border-fulin-blue/30 flex items-center justify-center text-fulin-blueGlow shrink-0 group-hover:bg-fulin-blue group-hover:text-white transition-colors">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/>
+                                        </svg>
+                                    </div>
+                                    <div class="truncate">
+                                        <span class="block text-[11px] font-medium text-slate-400 uppercase tracking-wider">Resmi Web Sitemiz</span>
+                                        <span class="block font-display font-bold text-sm sm:text-base text-white group-hover:text-fulin-blueGlow transition-colors">fulinyazilim.com.tr</span>
+                                    </div>
+                                </a>
+                                <span class="p-2.5 text-slate-400 group-hover:text-fulin-blueGlow transition-colors shrink-0">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                                </span>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ALT BİLGİ (FOOTER) -->
+    <footer id="iletisim" class="border-t border-white/[0.08] bg-[#05080F] pt-10 pb-24 sm:pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="flex flex-col md:flex-row items-center justify-between gap-8 pb-8 border-b border-white/[0.06]">
+
+                <div class="flex flex-col sm:flex-row items-center gap-4 sm:gap-6">
+                    <a href="#anasayfa" class="flex items-center gap-3">
+                        <svg viewBox="0 0 44 44" fill="none" class="w-9 h-9" aria-hidden="true">
+                            <path d="M12 8H36L31 15H17L15 20H29L25 26H13L9 37H2L10 11C10.5 9.2 11.2 8 12 8Z" fill="#1677FF"/>
+                            <path d="M14 31H24L21 36H12L14 31Z" fill="#38BDF8" fill-opacity="0.75"/>
+                        </svg>
+                        <div class="flex flex-col">
+                            <span class="font-display font-extrabold text-lg tracking-wider text-white leading-none">FULİN</span>
+                            <span class="text-[9px] font-medium tracking-[0.28em] text-slate-300 mt-1">YAZILIM</span>
+                        </div>
+                    </a>
+                    <span class="hidden sm:block h-6 w-px bg-white/10"></span>
+                    <span class="text-xs text-slate-400">Dijital Çözümler & Özel Yazılım</span>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-center gap-4 sm:gap-6 text-xs sm:text-sm text-slate-300">
+                    <a href="#anasayfa" class="hover:text-fulin-blueGlow transition-colors">Ana Sayfa</a>
+                    <a href="#hizmetler" class="hover:text-fulin-blueGlow transition-colors">Hizmetler</a>
+                    <a href="#hakkimizda" class="hover:text-fulin-blueGlow transition-colors">Hakkımızda</a>
+                    <a href="#fiyatlar" class="hover:text-fulin-blueGlow transition-colors">Fiyatlar</a>
+                    <a href="#teklif-al" class="hover:text-fulin-blueGlow transition-colors">Teklif Al</a>
+                    <button type="button" onclick="openModal('teklif')" class="hover:text-fulin-blueGlow transition-colors">İletişim</button>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <!-- LinkedIn -->
+                    <a href="https://www.linkedin.com/in/osmanefe60" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="w-9 h-9 rounded-lg border border-white/10 hover:border-fulin-blueGlow hover:bg-fulin-blue/15 flex items-center justify-center text-slate-300 hover:text-white transition-all">
+                        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+                    </a>
+
+                    <!-- Instagram -->
+                    <a href="https://www.instagram.com/fu_lin.tr" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-9 h-9 rounded-lg border border-white/10 hover:border-fulin-blueGlow hover:bg-fulin-blue/15 flex items-center justify-center text-slate-300 hover:text-white transition-all">
+                        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
+                    </a>
+
+                    <!-- WhatsApp -->
+                    <a href="https://wa.me/905511947840" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="w-9 h-9 rounded-lg border border-white/10 hover:border-[#25D366] hover:bg-[#25D366]/15 flex items-center justify-center text-slate-300 hover:text-[#4ade80] transition-all">
+                        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.02c-.24.68-1.4 1.3-1.92 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.19-4.94-4.38-.15-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.59-.36.79-.36.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.83 2.03.9 2.18.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.71.81 2.01.95.29.15.49.22.56.34.07.12.07.71-.17 1.39z"/></svg>
+                    </a>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+                <p>© 2026 Fulin Yazılım. Tüm hakları saklıdır.</p>
+                <div class="flex items-center gap-4">
+                    <button type="button" onclick="openLegalModal('gizlilik')" class="hover:text-slate-300 transition-colors">Gizlilik Politikası</button>
+                    <span>|</span>
+                    <button type="button" onclick="openLegalModal('kullanim')" class="hover:text-slate-300 transition-colors">Kullanım Şartları</button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ETKİLEŞİMLİ MODAL PENCERESİ -->
+    <div id="actionModal" role="dialog" aria-modal="true" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+        <div id="modalDialog" class="glass-card w-full max-w-lg rounded-3xl p-6 sm:p-8 relative border border-fulin-blue/30 shadow-2xl max-h-[90vh] overflow-y-auto">
+            <button type="button" onclick="closeModal()" aria-label="Kapat" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center text-slate-400 hover:text-white transition-colors z-10">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+    <script>
+        const WHATSAPP_NUMBER = '905511947840';
+
+        // Mobil Menü Aç/Kapa
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        mobileMenuBtn.addEventListener('click', () => {
+            const isHidden = mobileMenu.classList.toggle('hidden');
+            mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
+        });
+
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                mobileMenuBtn.setAttribute('aria-expanded', 'false');
+            });
+        });
+
+        // Fulin Garage Mini Önizleme Sekmeleri
+        function switchSoftwareTab(tab) {
+            const panels = {
+                yeni: document.getElementById('swPanelYeni'),
+                kayitlar: document.getElementById('swPanelKayitlar'),
+                raporlar: document.getElementById('swPanelRaporlar')
+            };
+            const topBtns = {
+                yeni: document.getElementById('tabBtnYeni'),
+                kayitlar: document.getElementById('tabBtnKayitlar'),
+                raporlar: document.getElementById('tabBtnRaporlar')
+            };
+            const sideBtns = {
+                yeni: document.getElementById('sideBtnYeni'),
+                kayitlar: document.getElementById('sideBtnKayitlar'),
+                raporlar: document.getElementById('sideBtnRaporlar')
+            };
+
+            Object.keys(panels).forEach(key => {
+                if (key === tab) {
+                    panels[key].classList.remove('hidden');
+                    topBtns[key].className = 'px-2.5 py-1 rounded-md bg-fulin-blue text-white font-semibold transition-colors';
+                    sideBtns[key].className = 'whitespace-nowrap text-left px-2.5 py-1.5 rounded-lg bg-fulin-blue text-white font-medium';
+                } else {
+                    panels[key].classList.add('hidden');
+                    topBtns[key].className = 'px-2.5 py-1 rounded-md text-slate-400 hover:text-white transition-colors';
+                    sideBtns[key].className = 'whitespace-nowrap text-left px-2.5 py-1.5 rounded-lg text-slate-400 hover:bg-white/5';
+                }
+            });
+        }
+
+        // Özel Bildirim (Toast) Fonksiyonu
+        let toastTimeout;
+        function showToast(title, message) {
+            const toast = document.getElementById('toastNotification');
+            document.getElementById('toastTitle').textContent = title;
+            document.getElementById('toastMessage').textContent = message;
+
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3500);
+        }
+
+        // Modal Yönetimi
+        const modal = document.getElementById('actionModal');
+        const modalDialog = document.getElementById('modalDialog');
+        const modalContent = document.getElementById('modalContent');
+
+        function openModal(type) {
+            modalDialog.classList.remove('max-w-3xl');
+            modalDialog.classList.add('max-w-lg');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+
+            if (type === 'teklif' || type === 'gorusme') {
+                const isGorusme = type === 'gorusme';
+                modalContent.innerHTML = `
+                    <div class="inline-flex items-center gap-2 mb-3">
+                        <span class="w-3 h-1 rounded-full bg-fulin-blueGlow"></span>
+                        <span class="text-xs font-semibold text-fulin-blueGlow uppercase tracking-wider">FULİN YAZILIM</span>
+                    </div>
+                    <h3 class="font-display font-bold text-2xl text-white mb-2">
+                        ${isGorusme ? 'Ücretsiz Ön Görüşme Planlayın' : 'Projeniz İçin Teklif Alın'}
+                    </h3>
+                    <p class="text-sm text-slate-400 mb-6">
+                        ${isGorusme
+                            ? 'İşletmenizin dijital ihtiyaçlarını birlikte analiz edelim. İsterseniz formu bırakın, isterseniz doğrudan WhatsApp üzerinden yazın.'
+                            : 'Web sitesi, özel kayıt yazılımı veya yönetim sistemi talebinizi iletin veya doğrudan WhatsApp üzerinden görüşelim.'}
+                    </p>
+                    <form onsubmit="handleFormSubmit(event, '${isGorusme ? 'Görüşme Talebi' : 'Teklif Talebi'}')" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-medium text-slate-300 mb-1.5">Adınız Soyadınız / Firma Adı</label>
+                            <input id="modalName" type="text" required placeholder="Örn: Ahmet Yılmaz - Yılmaz Otomotiv" class="w-full px-4 py-3 rounded-xl bg-[#070C17] border border-white/10 text-white text-sm focus:outline-none focus:border-fulin-blueGlow">
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-medium text-slate-300 mb-1.5">Telefon Numaranız</label>
+                                <input id="modalPhone" type="tel" required placeholder="05XX XXX XX XX" class="w-full px-4 py-3 rounded-xl bg-[#070C17] border border-white/10 text-white text-sm focus:outline-none focus:border-fulin-blueGlow">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-slate-300 mb-1.5">Hizmet Türü</label>
+                                <select id="modalService" class="w-full px-4 py-3 rounded-xl bg-[#070C17] border border-white/10 text-white text-sm focus:outline-none focus:border-fulin-blueGlow">
+                                    <option>Özel Kayıt & Takip Yazılımı</option>
+                                    <option>Kurumsal Web Sitesi</option>
+                                    <option>Özel Yazılım Çözümü</option>
+                                    <option>Otomotiv / Servis Yazılımı</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-slate-300 mb-1.5">Proje Notunuz</label>
+                            <textarea id="modalNote" rows="3" placeholder="Kısaca projenizden bahsedin..." class="w-full px-4 py-3 rounded-xl bg-[#070C17] border border-white/10 text-white text-sm focus:outline-none focus:border-fulin-blueGlow"></textarea>
+                        </div>
+                        <div class="flex flex-col sm:flex-row gap-3 pt-1">
+                            <button type="submit" class="flex-1 bg-gradient-to-r from-fulin-blue to-[#2589FF] hover:opacity-95 text-white font-semibold py-3.5 px-5 rounded-full shadow-neon transition-all text-sm">
+                                Talebi Kaydet →
+                            </button>
+                            <button type="button" onclick="sendModalToWhatsApp('${isGorusme ? 'Görüşme Talebi' : 'Teklif Talebi'}')" class="inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#20bd5a] text-white font-semibold py-3.5 px-5 rounded-full transition-all text-sm shrink-0">
+                                <span>WhatsApp'ta Gönder</span>
+                            </button>
+                        </div>
+                    </form>
+                `;
+            }
+        }
+
+        // Gizlilik Politikası ve Kullanım Şartları Modalı
+        function openLegalModal(docType) {
+            modalDialog.classList.remove('max-w-lg');
+            modalDialog.classList.add('max-w-3xl');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+
+            if (docType === 'gizlilik') {
+                modalContent.innerHTML = `
+                    <div class="space-y-5 pr-2">
+                        <div>
+                            <div class="inline-flex items-center gap-2 mb-2">
+                                <span class="w-3 h-1 rounded-full bg-fulin-blueGlow"></span>
+                                <span class="text-xs font-semibold text-fulin-blueGlow uppercase tracking-wider">KVKK & VERİ GÜVENLİĞİ</span>
+                            </div>
+                            <h3 class="font-display font-bold text-2xl text-white">Gizlilik Politikası ve Kişisel Verilerin Korunması</h3>
+                            <p class="text-xs text-slate-400 mt-1">Son Güncelleme: 2026 • Fulin Yazılım (fulinyazilim.com.tr)</p>
+                        </div>
+
+                        <div class="space-y-4 text-xs sm:text-sm text-slate-300 leading-relaxed">
+                            <div class="p-4 rounded-2xl bg-[#070C17] border border-white/10 space-y-1.5">
+                                <h4 class="font-display font-bold text-white text-sm">1. Veri Sorumlusu ve Kapsam</h4>
+                                <p>
+                                    <strong class="text-white">Fulin Yazılım</strong> olarak ziyaretçilerimizin ve müşterilerimizin gizliliğine önem veriyoruz. Bu politika; <span class="text-fulin-blueGlow">fulinyazilim.com.tr</span> web sitemizi ziyaret etmeniz, teklif/görüşme formlarını doldurmanız veya telefon, e-posta ve WhatsApp kanallarımız üzerinden bizimle iletişime geçmeniz sırasında paylaşılan kişisel verilerin 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) kapsamında nasıl işlendiğini açıklar.
+                                </p>
+                            </div>
+
+                            <div class="p-4 rounded-2xl bg-[#070C17] border border-white/10 space-y-1.5">
+                                <h4 class="font-display font-bold text-white text-sm">2. Toplanan Kişisel Veriler ve İşleme Amaçları</h4>
+                                <p>
+                                    İletişim ve teklif süreçlerinde yalnızca hizmet sunumu için gerekli olan <strong class="text-white">Ad-Soyad, Firma Unvanı, Telefon Numarası, E-posta Adresi ve Proje Talebi</strong> bilgileri işlenmektedir. Bu veriler;
+                                </p>
+                                <ul class="list-disc list-inside text-slate-400 space-y-1 pt-1">
+                                    <li>Web tasarım, özel yazılım ve kayıt sistemi tekliflerinin hazırlanması,</li>
+                                    <li>Ön görüşme ve teknik analiz süreçlerinin planlanması,</li>
+                                    <li>Sözleşme, teslimat ve teslim sonrası teknik destek hizmetlerinin yürütülmesi amaçlarıyla kullanılır.</li>
+                                </ul>
+                            </div>
+
+                            <div class="p-4 rounded-2xl bg-[#070C17] border border-white/10 space-y-1.5">
+                                <h4 class="font-display font-bold text-white text-sm">3. Veri Güvenliği ve Üçüncü Taraflarla Paylaşım</h4>
+                                <p>
+                                    Paylaştığınız bilgiler hiçbir koşulda reklam veya pazarlama amacıyla üçüncü kişilere satılmaz, kiralanmaz veya izinsiz paylaşılmaz. Verileriniz yalnızca yasal yükümlülüklerin gerektirdiği durumlarda yetkili kamu kurumlarıyla veya projeniz kapsamında sizin onayınızla (ör. alan adı ve barındırma tescili) ilgili hizmet sağlayıcılarla paylaşılabilir.
+                                </p>
+                            </div>
+
+                            <div class="p-4 rounded-2xl bg-[#070C17] border border-white/10 space-y-1.5">
+                                <h4 class="font-display font-bold text-white text-sm">4. Çerezler (Cookies) ve Analiz Araçları</h4>
+                                <p>
+                                    Sitemizde kullanıcı deneyimini iyileştirmek ve ziyaretçi trafiğini anonim olarak ölçümlemek amacıyla temel performans çerezleri ile Google Analytics / Search Console altyapısı kullanılabilir. Tarayıcı ayarlarınızdan çerez tercihlerinizi dilediğiniz zaman yönetebilirsiniz.
+                                </p>
+                            </div>
+
+                            <div class="p-4 rounded-2xl bg-[#070C17] border border-white/10 space-y-1.5">
+                                <h4 class="font-display font-bold text-white text-sm">5. KVKK Kapsamındaki Haklarınız ve İletişim</h4>
+                                <p>
+                                    KVKK'nın 11. maddesi uyarınca kişisel verilerinizin işlenip işlenmediğini öğrenme, düzeltilmesini veya silinmesini talep etme hakkına sahipsiniz. Talepleriniz için <a href="mailto:fulinyazilim@outlook.com" class="text-fulin-blueGlow underline">fulinyazilim@outlook.com</a> adresinden veya <a href="tel:+905511947840" class="text-fulin-blueGlow underline">0551 194 78 40</a> numaralı telefondan bize ulaşabilirsiniz.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row justify-end gap-3 pt-2">
+                            <button type="button" onclick="openLegalModal('kullanim')" class="px-5 py-2.5 rounded-full border border-white/15 hover:border-fulin-blueGlow text-slate-300 hover:text-white text-xs sm:text-sm transition-colors">
+                                Kullanım Şartlarını Oku
+                            </button>
+                            <button type="button" onclick="closeModal()" class="px-6 py-2.5 rounded-full bg-fulin-blue hover:bg-[#2589FF] text-white font-semibold text-xs sm:text-sm shadow-neon transition-all">
+                                Okudum, Kapat
+                            </button>
+                        </div>
+                    </div>
+                `;
+            } else {
+                modalContent.innerHTML = `
+                    <div class="space-y-5 pr-2">
+                        <div>
+                            <div class="inline-flex items-center gap-2 mb-2">
+                                <span class="w-3 h-1 rounded-full bg-fulin-blueGlow"></span>
+                                <span class="text-xs font-semibold text-fulin-blueGlow uppercase tracking-wider">HİZMET & SÖZLEŞME ESASLARI</span>
+                            </div>
+                            <h3 class="font-display font-bold text-2xl text-white">Web Sitesi ve Hizmet Kullanım Şartları</h3>
+                            <p class="text-xs text-slate-400 mt-1">Son Güncelleme: 2026 • Fulin Yazılım (fulinyazilim.com.tr)</p>
+                        </div>
+
+                        <div class="space-y-4 text-xs sm:text-sm text-slate-300 leading-relaxed">
+                            <div class="p-4 rounded-2xl bg-[#070C17] border border-white/10 space-y-1.5">
+                                <h4 class="font-display font-bold text-white text-sm">1. Genel Hükümler</h4>
+                                <p>
+                                    <span class="text-fulin-blueGlow">fulinyazilim.com.tr</span> adresini ziyaret eden ve hizmetlerimizden yararlanan tüm kullanıcılar aşağıda yer alan kullanım ve hizmet şartlarını kabul etmiş sayılır. Fulin Yazılım, site içeriğini ve hizmet paketlerini önceden bildirimde bulunmaksızın güncelleme hakkını saklı tutar.
+                                </p>
+                            </div>
+
+                            <div class="p-4 rounded-2xl bg-[#070C17] border border-white/10 space-y-1.5">
+                                <h4 class="font-display font-bold text-white text-sm">2. Fikri Mülkiyet Hakları</h4>
+                                <p>
+                                    Bu web sitesinde yer alan marka adı (<strong class="text-white">Fulin Yazılım</strong>, <strong class="text-white">Fulin Garage</strong>), logolar, arayüz tasarımları, yazılım mimarileri, metinler ve grafik içerikler Fulin Yazılım'a aittir. İzinsiz kopyalanamaz, çoğaltılamaz veya ticari amaçla kullanılamaz.
+                                </p>
+                            </div>
+
+                            <div class="p-4 rounded-2xl bg-[#070C17] border border-white/10 space-y-1.5">
+                                <h4 class="font-display font-bold text-white text-sm">3. Teklifler, Ödeme ve Teslim Süreçleri</h4>
+                                <ul class="list-disc list-inside text-slate-400 space-y-1">
+                                    <li>Web sitesinde listelenen paket fiyatları bilgilendirme amaçlı başlangıç ve standart kapsam tutarlarıdır; iletilen resmi teklifler <strong class="text-slate-200">15 gün</strong> süreyle geçerlidir.</li>
+                                    <li>Standart projelerde ödeme planı <strong class="text-slate-200">%50 proje başlangıcında, %50 teslim öncesinde</strong> olacak şekilde uygulanır; özel yazılımlarda aşamalı ödeme planı belirlenebilir.</li>
+                                    <li>Alan adı (domain), sunucu/hosting ve üçüncü parti ücretli eklenti/lisans bedelleri aksi belirtilmedikçe paket fiyatlarına dahil değildir.</li>
+                                </ul>
+                            </div>
+
+                            <div class="p-4 rounded-2xl bg-[#070C17] border border-white/10 space-y-1.5">
+                                <h4 class="font-display font-bold text-white text-sm">4. Revizyon ve Teslim Sonrası Destek</h4>
+                                <p>
+                                    Her projede revizyon hakları seçilen pakette belirtilen tur sayısı ile sınırlıdır. Kapsam dışı ek modül ve yeni sayfa talepleri ayrıca fiyatlandırılır. Proje tesliminden itibaren kapsam dahilindeki olası teknik hatalar için <strong class="text-white">30 gün ücretsiz düzeltme desteği</strong> sağlanır; periyodik güncellemeler için isteğe bağlı <strong class="text-white">Fulin Care</strong> bakım paketleri tercih edilebilir.
+                                </p>
+                            </div>
+
+                            <div class="p-4 rounded-2xl bg-[#070C17] border border-white/10 space-y-1.5">
+                                <h4 class="font-display font-bold text-white text-sm">5. Sorumluluk Sınırları</h4>
+                                <p>
+                                    Müşteri tarafından sağlanan metin, görsel ve ticari bilgilerin telif ve doğruluk sorumluluğu müşteriye aittir. Teslim sonrası müşteri veya üçüncü kişilerce yapılan yetkisiz kod/sunucu müdahalelerinden kaynaklanan aksaklıklardan Fulin Yazılım sorumlu tutulamaz.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row justify-end gap-3 pt-2">
+                            <button type="button" onclick="openLegalModal('gizlilik')" class="px-5 py-2.5 rounded-full border border-white/15 hover:border-fulin-blueGlow text-slate-300 hover:text-white text-xs sm:text-sm transition-colors">
+                                Gizlilik Politikasını Oku
+                            </button>
+                            <button type="button" onclick="closeModal()" class="px-6 py-2.5 rounded-full bg-fulin-blue hover:bg-[#2589FF] text-white font-semibold text-xs sm:text-sm shadow-neon transition-all">
+                                Okudum, Kapat
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        function sendModalToWhatsApp(typeLabel) {
+            const name = document.getElementById('modalName')?.value.trim() || 'Belirtilmedi';
+            const phone = document.getElementById('modalPhone')?.value.trim() || 'Belirtilmedi';
+            const service = document.getElementById('modalService')?.value || '';
+            const note = document.getElementById('modalNote')?.value.trim() || 'Detay belirtilmedi';
+            const text = `Merhaba Fulin Yazılım, ${typeLabel} oluşturmak istiyorum.\n• Ad/Firma: ${name}\n• Telefon: ${phone}\n• Hizmet: ${service}\n• Not: ${note}`;
+            window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
+        }
+
+        // Fulin Garage Yazılım Detay Vitrin Modalı
+        function openSoftwareShowcase() {
+            modalDialog.classList.remove('max-w-lg');
+            modalDialog.classList.add('max-w-3xl');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+
+            modalContent.innerHTML = `
+                <div class="space-y-5">
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2 mb-2">
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-fulin-blue text-white">Fulin Garage — Servis Kayıt Sistemi</span>
+                            <span class="px-3 py-1 rounded-full text-xs font-medium bg-white/10 text-cyan-300">Referans: Altıntaş Servis</span>
+                        </div>
+                        <h3 class="font-display font-bold text-2xl text-white">İşletmelere Özel Servis & Kayıt Yönetim Yazılımı</h3>
+                        <p class="text-sm text-slate-300 mt-1.5">
+                            Altıntaş Servis için geliştirilen bu sistem; araç kabulünden parça-işçilik faturalandırmasına ve ciro raporlamasına kadar tüm süreci tek merkezden yönetir.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="p-4 rounded-2xl bg-[#070C17] border border-white/10 space-y-2">
+                            <span class="inline-block text-xs font-bold text-fulin-blueGlow">1. Yeni Servis Kaydı</span>
+                            <p class="text-xs text-slate-400 leading-relaxed">
+                                Plaka, Müşteri Adı Soyadı, T.C. Kimlik No, Telefon, Adres, Araç Giriş/Çıkış Tarihi, Motor No ve Şase No bilgileriyle eksiksiz kayıt açılır. Yedek parça & işçilik tablosu genel toplamı otomatik hesaplar.
+                            </p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-[#070C17] border border-white/10 space-y-2">
+                            <span class="inline-block text-xs font-bold text-fulin-blueGlow">2. Geçmiş Servis Kayıtları</span>
+                            <p class="text-xs text-slate-400 leading-relaxed">
+                                Kayıtlı tüm araçların geçmiş işlemleri ID, Plaka, Müşteri Adı, Telefon, Giriş-Çıkış Tarihi, Şase No ve Toplam tutar sütunlarıyla listelenir; plaka veya tarih ile saniyeler içinde filtrelenir.
+                            </p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-[#070C17] border border-white/10 space-y-2">
+                            <span class="inline-block text-xs font-bold text-fulin-blueGlow">3. Finansal Raporlar & Özet</span>
+                            <p class="text-xs text-slate-400 leading-relaxed">
+                                İşletmenin elde ettiği Toplam Ciro (₺) ve tamamlanan Toplam Servis Kaydı sayısı tek bakışta net özet kartları halinde takip edilir.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-fulin-blue/10 border border-fulin-blue/30 flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <div>
+                            <span class="block text-xs font-semibold text-cyan-300">Başlangıç Fiyatı: 24.900 TL</span>
+                            <p class="text-xs sm:text-sm text-slate-200 mt-0.5">
+                                Kendi işletmenize özel kayıt ve takip yazılımı için hemen teklif alabilirsiniz.
+                            </p>
+                        </div>
+                        <button type="button" onclick="selectPackageForQuote('Fulin Record — Standart Kayıt Sistemi (24.900 TL başlangıç)')" class="w-full sm:w-auto shrink-0 bg-fulin-blue hover:bg-[#2589FF] text-white font-semibold text-xs sm:text-sm px-6 py-3 rounded-full shadow-neon transition-all">
+                            Benzer Sistem İçin Teklif Al →
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // İletişim Bilgisini Kopyalama Fonksiyonu
+        async function copyContactInfo(text, label) {
+            try {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    await navigator.clipboard.writeText(text);
+                } else {
+                    const tempInput = document.createElement('input');
+                    tempInput.value = text;
+                    document.body.appendChild(tempInput);
+                    tempInput.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(tempInput);
+                }
+                showToast(label + ' Kopyalandı', text + ' panoya kopyalandı.');
+            } catch (_) {
+                showToast(label, text);
+            }
+        }
+
+        // Fiyat Paketinden Doğrudan Teklif Formunu Açma
+        function selectPackageForQuote(packageName) {
+            openModal('teklif');
+            const noteField = document.getElementById('modalNote');
+            if (noteField) {
+                noteField.value = 'Seçilen Paket / Talep: ' + packageName + '\nProje detayları: ';
+                noteField.focus();
+            }
+        }
+
+        function openServiceDetail(title, desc) {
+            modalDialog.classList.remove('max-w-3xl');
+            modalDialog.classList.add('max-w-lg');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            modalContent.innerHTML = `
+                <div class="w-12 h-12 rounded-2xl bg-fulin-blue/15 border border-fulin-blue/30 flex items-center justify-center text-fulin-blueGlow mb-4">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                </div>
+                <h3 class="font-display font-bold text-2xl text-white mb-2">${title}</h3>
+                <p class="text-sm text-slate-300 leading-relaxed mb-6">${desc}</p>
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <button type="button" onclick="openModal('teklif')" class="flex-1 bg-fulin-blue text-white font-semibold text-sm py-3 rounded-full shadow-neon">
+                        Bu Hizmet İçin Teklif Al
+                    </button>
+                    <button type="button" onclick="closeModal()" class="px-6 py-3 rounded-full border border-white/15 text-slate-300 text-sm hover:bg-white/5">
+                        Kapat
+                    </button>
+                </div>
+            `;
+        }
+
+        function closeModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+                closeModal();
+            }
+        });
+
+        function handleFormSubmit(e, formType) {
+            e.preventDefault();
+            closeModal();
+            showToast(formType + ' Alındı', 'Fulin Yazılım ekibi en kısa sürede dönüş yapacaktır.');
+        }
+    </script>
+</body>
+</html>
