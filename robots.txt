@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://fulinyazilim.com.tr/sitemap.xml
+Sitemap: https://fulinyazılım.com.tr/sitemap.xml
